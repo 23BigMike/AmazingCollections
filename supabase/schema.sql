@@ -176,3 +176,13 @@ create policy "comprobantes: admin ve" on storage.objects
 insert into public.profiles (id, email, role)
 select id, email, 'superadmin' from auth.users where lower(email) = public.superadmin_email()
 on conflict (id) do update set role = 'superadmin';
+
+-- ---------- Permisos de acceso (los proyectos nuevos de Supabase no los dan por defecto) ----------
+-- Las reglas RLS de arriba siguen limitando qué filas puede ver o cambiar cada quien.
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.products to anon, authenticated;
+grant insert, update, delete on public.products to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, update on public.orders to authenticated;
+grant all on public.products, public.profiles, public.orders to service_role;
+grant execute on function public.is_superadmin() to anon, authenticated, service_role;
