@@ -3,7 +3,7 @@
 //   node scripts/prepare-images.mjs "C:/Users/<usuario>/Documents/Imagenes Amazing/Amazing Collections"
 //
 // - Productos: scripts/image-groups.json agrupa las fotos de cada carpeta por producto
-//   (los números son la posición del archivo en la carpeta, en orden alfabético).
+//   (nombre exacto de cada archivo; la primera foto es la principal).
 // - Logos: genera versiones negra y blanca con fondo transparente.
 // - Mascota: recorta la vista frontal del render 3D.
 import sharp from 'sharp';
@@ -24,14 +24,14 @@ const listDir = (dir) => fs.readdirSync(path.join(root, dir)).sort();
 // ---------- Productos ----------
 const manifest = {};
 for (const [folder, products] of Object.entries(groups)) {
-  const files = listDir(folder);
-  for (const [slug, indices] of Object.entries(products)) {
+    for (const [slug, indices] of Object.entries(products)) {
     const outDir = path.join(pub, 'products', slug);
     fs.mkdirSync(outDir, { recursive: true });
     manifest[slug] = [];
     for (let i = 0; i < indices.length; i++) {
+      if (!fs.existsSync(path.join(root, folder, indices[i]))) throw new Error(`No existe: ${folder}/${indices[i]}`);
       const name = `${String(i + 1).padStart(2, '0')}.webp`;
-      await sharp(path.join(root, folder, files[indices[i]]))
+      await sharp(path.join(root, folder, indices[i]))
         .resize(1200, 1200, { fit: 'inside', withoutEnlargement: true })
         .flatten({ background: '#ffffff' })
         .webp({ quality: 82 })

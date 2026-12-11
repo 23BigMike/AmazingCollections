@@ -1,25 +1,244 @@
 {
   "DC": {
-    "batman-batimovil-batcueva-playset": [0, 3, 2, 4, 8],
-    "raven-dc-multiverse-mcfarlane": [1, 6, 19, 13, 12, 22, 18, 17, 16],
-    "batman-arkham-knight-dc-multiverse-mcfarlane": [21, 15, 11, 7, 14, 10, 5, 9, 20]
+    "batman-batimovil-batcueva-playset": [
+      "612UKO84alL._AC_SL1200_.jpg",
+      "61iDYLd9u6L._AC_SL1200_.jpg",
+      "61cBjVBlvzL._AC_SL1200_.jpg",
+      "61jDdjiZenL._AC_SL1200_.jpg",
+      "71FVq33C50L._AC_SL1200_.jpg"
+    ],
+    "raven-dc-multiverse-mcfarlane": [
+      "61IuMCwRllL._AC_SL1500_.avif",
+      "71CdQCevCgL._AC_SL1500_.avif",
+      "71sDSm3aY8L._AC_SL1500_.avif",
+      "71cXzsXPZKL._AC_SL1500_.avif",
+      "71ZArOmdASL._AC_SL1500_.avif",
+      "71zXJtOXa0L._AC_SL1500_.avif",
+      "71quJ7LQnnL._AC_SL1500_.avif",
+      "71pj+rLC00L._AC_SL1500_.avif",
+      "71pYKItX4gL._AC_SL1500_.avif"
+    ],
+    "batman-arkham-knight-dc-multiverse-mcfarlane": [
+      "71xUTaO1mwL._AC_SL1500_.avif",
+      "71kK6I5DwwL._AC_SL1500_.avif",
+      "71Wv6C+vp9L._AC_SL1500_.avif",
+      "71EhG3-+QcL._AC_SL1500_.avif",
+      "71hrO0cAQtL._AC_SL1500_.avif",
+      "71N7cBSx6ZL._AC_SL1500_.avif",
+      "7103F4SkK1L._AC_SL1500_.avif",
+      "71Gzbkuk6CL._AC_SL1500_.avif",
+      "71sYWmkJTnL._AC_SL1500_.avif"
+    ]
   },
   "Funko pops": {
-    "funko-pop-symbiote-suit-spider-man-1444": [0, 1],
-    "funko-pop-spider-man-brand-new-day-1586": [2, 3]
+    "funko-pop-symbiote-suit-spider-man-1444": [
+      "51JByUuqTfL._AC_SL1300_.avif",
+      "61OXnUe4NML._AC_SL1300_.avif"
+    ],
+    "funko-pop-spider-man-brand-new-day-1586": [
+      "61pmQWdaw4L._AC_SL1300_.avif",
+      "716XKiJRraL._AC_SL1300_.avif"
+    ]
   },
   "Marvel legends": {
-    "iron-monger-marvel-legends": [1, 0, 3, 33],
-    "punisher-marvel-legends": [11, 21, 2, 7, 10, 19, 13, 15, 32, 34],
-    "lanzatelaranas-spider-man": [5, 6, 4],
-    "iron-man-mark-iii-marvel-legends": [18, 16, 9, 8, 14, 17, 20, 26, 23, 28, 35],
-    "amazing-spider-man-marvel-legends-no-way-home": [24, 27, 12, 31, 25, 22, 30, 29]
+    "wolverine-brown-suit-deadpool-wolverine-marvel-legends": [
+      "516IYEXQODL._AC_SL1000_.avif",
+      "51-0hTEj7FL._AC_SL1000_.avif",
+      "51C1iH1w5+L._AC_SL1000_.avif",
+      "61CgHacAYkL._AC_SL1000_.avif",
+      "51rvy-+BLiL._AC_SL1000_.avif",
+      "616+ZkCTcZL._AC_SL1000_.avif",
+      "61xcqWOT5hL._AC_SL1000_.avif"
+    ],
+    "spider-man-navideno-marvel-legends": [
+      "610iLExyQtL._AC_SL1500_.avif",
+      "717b3ZCDAkL._AC_SL1500_.avif",
+      "61CMtKXtj3L._AC_SL1500_.avif",
+      "71L0grW6M0L._AC_SL1500_.avif",
+      "71AFe4IHz9L._AC_SL1500_.avif",
+      "71eImRF+Y8L._AC_SL1500_.avif",
+      "71qw7wXNyDL._AC_SL1500_.avif",
+      "71fS-DC1PfL._AC_SL1500_.avif",
+      "61VWIrLexvL._AC_SL1500_.avif",
+      "71TBWXt0DML._AC_SL1500_.avif",
+      "817ZlqP4FmL._AC_SL1500_.avif",
+      "714ficG7KNL._AC_SL1500_.avif",
+      "71CP2nHvGjL._AC_SL1500_.avif",
+      "81JfiuRGaZL._AC_SL1500_.avif"
+    ],
+    "venom-spider-man-marvel-legends": [
+      "71iKfqFiHJL._AC_SL1500_.avif",
+      "71IoJOWw6hL._AC_SL1500_.avif",
+      "717TcQz56-L._AC_SL1500_.avif",
+      "71oRZnCEn1L._AC_SL1500_.avif",
+      "71peII-z-QL._AC_SL1500_.avif",
+      "71x9KRmK3iL._AC_SL1500_.avif",
+      "612hi9FXQnL._AC_SL1500_.avif",
+      "61fg5Qu1PdL._AC_SL1500_.avif",
+      "81IDvJpGJBL._AC_SL1500_.avif",
+      "81lMbdPV4-L._AC_SL1500_.avif",
+      "8153f-8oR9L._AC_SL1500_.avif"
+    ],
+    "superior-iron-man-y-the-maker-secret-wars-marvel-legends": [
+      "713ZUqnhmWL._AC_SL1500_.avif",
+      "71ru+dCy0OL._AC_SL1500_.avif",
+      "61w1klxfgHL._AC_SL1500_.avif",
+      "61E43pi21eL._AC_SL1500_.avif",
+      "61tw+248JZL._AC_SL1500_.avif",
+      "71n+LBBEVgL._AC_SL1500_.avif",
+      "61nT2q5LZiL._AC_SL1500_.avif",
+      "61oon+oqvpL._AC_SL1500_.avif",
+      "61u-u4tjeWL._AC_SL1500_.avif",
+      "61w4Jd1hqJL._AC_SL1500_.avif",
+      "71b56lxWd0L._AC_SL1500_.avif",
+      "71v1Jnc8lsL._AC_SL1500_.avif",
+      "8187jkwPNTL._AC_SL1500_.avif",
+      "81Plwe7QvrL._AC_SL1500_.avif"
+    ],
+    "doctor-doom-avengers-doomsday-marvel-legends": [
+      "71X21BNc2UL._AC_SL1500_.avif",
+      "71I-n6zkUUL._AC_SL1500_.avif",
+      "7133tGyD7oL._AC_SL1500_.avif",
+      "714mFKeE23L._AC_SL1500_.avif",
+      "715aktWO1GL._AC_SL1500_.avif",
+      "71icrp5TCtL._AC_SL1500_.avif",
+      "71tXl9tTeVL._AC_SL1500_.avif",
+      "81pJKCgtHKL._AC_SL1500_.avif",
+      "71KkqjT709L._AC_SL1500_.avif",
+      "71NWSkIJGtL._AC_SL1500_.avif"
+    ],
+    "venom-y-jeff-the-land-shark-marvel-rivals-marvel-legends": [
+      "711kSvV0-ML._AC_SL1500_.avif",
+      "81+vGkvab8L._AC_SL1500_.avif",
+      "810f6ZATxVL._AC_SL1500_.avif",
+      "8117lYXSzsL._AC_SL1500_.avif",
+      "81WPN25Wg7L._AC_SL1500_.avif",
+      "81pZtMoOSmL._AC_SL1500_.avif",
+      "81hJ5bMoV0L._AC_SL1500_.avif",
+      "81ih5Xg7lgL._AC_SL1500_.avif",
+      "81jVFYL1N6L._AC_SL1500_.avif",
+      "81NciVuK7wL._AC_SL1500_.avif",
+      "81RRL7aNYCL._AC_SL1500_.avif",
+      "81SqNy1F5ZL._AC_SL1500_.avif",
+      "81wrXoInXIL._AC_SL1500_.avif",
+      "81B2m6s0VlL._AC_SL1500_.avif",
+      "81Djqeq7QLL._AC_SL1500_.avif",
+      "81RqXQzK3LL._AC_SL1500_.avif"
+    ],
+    "thor-maximum-series-marvel-legends": [
+      "81KMHwRy3EL._AC_SL1500_.avif",
+      "816SDXbyENL._AC_SL1500_.avif",
+      "81+VJUIcRcL._AC_SL1500_.avif",
+      "8117gw8z+RL._AC_SL1500_.avif",
+      "818RiCS4cJL._AC_SL1500_.avif",
+      "81EQqC8skFL._AC_SL1500_.avif",
+      "81UFzqxWqtL._AC_SL1500_.avif",
+      "81Ue0qkXMtL._AC_SL1500_.avif",
+      "81bduU7aO+L._AC_SL1500_.avif",
+      "81lfMA3mAnL._AC_SL1500_.avif",
+      "81rBWqkhBEL._AC_SL1500_.avif",
+      "81rt2YkyZtL._AC_SL1500_.avif",
+      "81wGI4ZKt1L._AC_SL1500_.avif",
+      "91gsQg3luNL._AC_SL1500_.avif",
+      "81SdHc5FVSL._AC_SL1500_.avif",
+      "81XbT0KVZOL._AC_SL1500_.avif",
+      "81zF+jRPX+L._AC_SL1500_.avif"
+    ],
+    "iron-monger-marvel-legends": [
+      "51rBH4rtp5L._AC_SL1000_.avif",
+      "51-vb2vdBHL._AC_SL1000_.avif",
+      "6110HWQVh7L._AC_SL1000_.avif",
+      "81CGx35PIHS._AC_SL1500_.avif"
+    ],
+    "punisher-marvel-legends": [
+      "713Iri9ZmQL._AC_SL1500_.avif",
+      "71Tl9qSziJL._AC_SL1500_.avif",
+      "610PWk+7sOL._AC_SL1500_.avif",
+      "61i0w-9buGL._AC_SL1500_.avif",
+      "61wy6N070ML._AC_SL1500_.avif",
+      "71QdTgaBQ-L._AC_SL1500_.avif",
+      "716EdG61wdL._AC_SL1500_.avif",
+      "71ISYwBwgoL._AC_SL1500_.avif",
+      "71y64BpNEyL._AC_SL1500_.avif",
+      "81qsGvvVYXL._AC_SL1500_.avif"
+    ],
+    "lanzatelaranas-spider-man": [
+      "61Gu-sM5jXL._AC_SL1500_.avif",
+      "61Hp7iQWbeL._AC_SL1500_.avif",
+      "61EQ0sVyK2L._AC_SL1500_.avif"
+    ],
+    "iron-man-mark-iii-marvel-legends": [
+      "71Oh4APaH2L._AC_SL1500_.avif",
+      "71IeieFGvxL._AC_SL1500_.avif",
+      "61r6nRyS9eL._AC_SL1500_.avif",
+      "61nsFaO2OYL._AC_SL1500_.avif",
+      "718y66GpHeL._AC_SL1500_.avif",
+      "71MZe41Y4ML._AC_SL1500_.avif",
+      "71RTaSnMdzL._AC_SL1500_.avif",
+      "71m0bDcw4fL._AC_SL1500_.avif",
+      "71XUgnnZnQL._AC_SL1500_.avif",
+      "71pj4BnfPbL._AC_SL1500_.avif",
+      "81vL7nurXEL._AC_SL1500_.avif"
+    ],
+    "amazing-spider-man-marvel-legends-no-way-home": [
+      "71YqRxzAmUL._AC_SL1500_.avif",
+      "71o5ddXlotL._AC_SL1500_.avif",
+      "713f29hJWQL._AC_SL1500_.avif",
+      "71voLu9qr1L._AC_SL1500_.avif",
+      "71af05qRX3L._AC_SL1500_.avif",
+      "71WuwyDxOXL._AC_SL1500_.avif",
+      "71ryBdNCf5L._AC_SL1500_.avif",
+      "71rW0vxfigL._AC_SL1500_.avif"
+    ]
   },
   "Transformers": {
-    "nemesis-prime-studio-series": [1, 0, 4, 3, 5, 19, 16],
-    "sideswipe-gamer-edition-07-studio-series": [14, 12, 20, 24, 21, 23, 2, 11, 22, 37, 34, 30],
-    "bumblebee-studio-series": [10, 17, 6, 28, 33],
-    "ironhide-studio-series": [25, 26, 15, 7, 13, 18, 31, 29, 35],
-    "sideswipe-studio-series-78": [9, 8, 27, 32, 36]
+    "nemesis-prime-studio-series": [
+      "61+q080bL7L._AC_SL1000_.avif",
+      "51qKz47YtSL._AC_SL1000_.avif",
+      "61fTG3wvpmL._AC_SL1000_.avif",
+      "61TXGNacWeL._AC_SL1000_.avif",
+      "61oO24w5TML._AC_SL1000_.avif",
+      "71Xl+uqe7UL._AC_SL1000_.avif",
+      "71S63xy6PeL._AC_SL1000_.avif"
+    ],
+    "sideswipe-gamer-edition-07-studio-series": [
+      "71N0hboeG2L._AC_SL1500_.avif",
+      "71GEB8NNvqL._AC_SL1500_.avif",
+      "71a4eNdKmcL._AC_SL1500_.avif",
+      "71lR59mywQL._AC_SL1500_.avif",
+      "71bYHckPxsL._AC_SL1500_.avif",
+      "71l9xmD8wGL._AC_SL1500_.avif",
+      "6150Kn3rtLL._AC_SL1500_.avif",
+      "71Fcrd+em1L._AC_SL1500_.avif",
+      "71io6Asf9zL._AC_SL1500_.avif",
+      "81eQ2VT3MrL._AC_SL1500_.avif",
+      "81Rsy9vHSlL._AC_SL1500_.avif",
+      "81Hqq2CSG2L._AC_SL1500_.avif"
+    ],
+    "bumblebee-studio-series": [
+      "717v4SvGn2L._AC_SL1500_.avif",
+      "71UPM3VPE5L._AC_SL1500_.avif",
+      "71+K7zDmcBL._AC_SL1500_.avif",
+      "81AUT0cDncL._AC_SL1500_.avif",
+      "81QjTfcQfEL._AC_SL1500_.avif"
+    ],
+    "ironhide-studio-series": [
+      "71m3B+iEscL._AC_SL1500_.avif",
+      "71qRGRPfjTL._AC_SL1500_.avif",
+      "71RMQGibA5L._AC_SL1500_.avif",
+      "71+jRjlrf0L._AC_SL1500_.avif",
+      "71IAq-+9EwL._AC_SL1500_.avif",
+      "71XGhF65q+L._AC_SL1500_.avif",
+      "81J1G6IeepL._AC_SL1500_.avif",
+      "81CVY9yr6PL._AC_SL1500_.avif",
+      "81SSe1m4hqL._AC_SL1500_.avif"
+    ],
+    "sideswipe-studio-series-78": [
+      "716lnCGOAkL._AC_SL1500_.avif",
+      "7115UbztqaL._AC_SL1500_.avif",
+      "812a5487M+L._AC_SL1500_.avif",
+      "81KgyH1S8SL._AC_SL1500_.avif",
+      "81a-XIoJ-1L._AC_SL1500_.avif"
+    ]
   }
 }
