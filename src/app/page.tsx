@@ -18,21 +18,53 @@ export default async function Home() {
   return (
     <>
       {/* Banner principal */}
-      <section className="bg-black">
-        <Link href="/tienda" aria-label="Ver la tienda" className="relative block aspect-[16/9] w-full">
-          <Image
-            src="/brand/banner-principal.webp"
-            alt={`${store.name}: Marvel Legends, McFarlane Toys, S.H.Figuarts y Hot Wheels`}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-        </Link>
+      <section className="relative overflow-hidden bg-black text-white">
+        {/* Brillo suave detrás del banner */}
+        <div className="pointer-events-none absolute -right-40 top-1/2 h-[520px] w-[720px] -translate-y-1/2 rounded-full bg-[#5865a8]/25 blur-3xl" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 md:px-8 md:py-16 lg:grid-cols-[1fr_1.55fr] lg:gap-14">
+          <div className="order-2 flex flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
+            <Image
+              src="/brand/logo-slogan-white.png"
+              alt={store.name}
+              width={420}
+              height={210}
+              priority
+              className="h-auto w-56 md:w-72 lg:w-80"
+            />
+            <div className="my-6 h-px w-16 bg-white/30" />
+            <p className="max-w-sm text-sm leading-relaxed text-neutral-300">
+              Figuras de colección originales de Marvel Legends, McFarlane Toys, S.H.Figuarts, Transformers y más.
+              Envíos a toda Colombia.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+              <Link href="/tienda" className="btn bg-white text-ink hover:bg-neutral-200">
+                Comprar ahora
+              </Link>
+              <Link href="#colecciones" className="btn border border-white/60 text-white hover:border-white hover:bg-white hover:text-ink">
+                Ver colecciones
+              </Link>
+            </div>
+          </div>
+
+          <Link
+            href="/tienda"
+            aria-label="Ver la tienda"
+            className="group relative order-1 block aspect-[16/9] w-full overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/10 lg:order-2"
+          >
+            <Image
+              src="/brand/banner-principal.webp"
+              alt="Marvel Legends, McFarlane Toys, S.H.Figuarts y Hot Wheels en Amazing Collections"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              className="object-cover transition duration-700 group-hover:scale-[1.02]"
+            />
+          </Link>
+        </div>
       </section>
 
       {/* Colecciones */}
-      <section className="mx-auto max-w-7xl px-4 py-16 md:px-8">
+      <section id="colecciones" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 md:px-8">
         <div className="mb-8 flex items-end justify-between">
           <h2 className="text-lg font-bold uppercase tracking-[0.2em] md:text-xl">Colecciones</h2>
           <Link href="/tienda" className="text-[11px] font-semibold uppercase tracking-[0.18em] underline underline-offset-4">

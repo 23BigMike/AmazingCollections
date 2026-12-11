@@ -38,15 +38,15 @@ export default function Header() {
       <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:h-20 md:px-8">
           <div className="flex flex-1 items-center gap-6">
-            <button className="md:hidden" onClick={() => setMenuOpen(true)} aria-label="Abrir menú">
+            <button className="lg:hidden" onClick={() => setMenuOpen(true)} aria-label="Abrir menú">
               <MenuIcon className="h-6 w-6" />
             </button>
-            <nav className="hidden items-center gap-6 md:flex">
+            <nav className="hidden items-center gap-6 lg:flex">
               {nav.map((n) => (
                 <Link
                   key={n.href}
                   href={n.href}
-                  className={`text-[12px] font-semibold uppercase tracking-[0.16em] transition hover:opacity-60 ${
+                  className={`whitespace-nowrap text-[12px] font-semibold uppercase tracking-[0.16em] transition hover:opacity-60 ${
                     pathname === n.href ? "underline underline-offset-8" : ""
                   }`}
                 >
@@ -96,7 +96,7 @@ export default function Header() {
       </header>
 
       {/* Menú móvil */}
-      <div className={`fixed inset-0 z-50 md:hidden ${menuOpen ? "" : "pointer-events-none"}`}>
+      <div className={`fixed inset-0 z-50 lg:hidden ${menuOpen ? "" : "pointer-events-none"}`}>
         <div
           className={`absolute inset-0 bg-black/40 transition-opacity ${menuOpen ? "opacity-100" : "opacity-0"}`}
           onClick={() => setMenuOpen(false)}
