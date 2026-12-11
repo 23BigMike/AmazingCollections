@@ -2,8 +2,8 @@
 export const store = {
   name: "Amazing Collections",
   slogan: "Del multiverso a tu colección.",
-  whatsapp: "573012711453",
-  whatsappDisplay: "301 271 1453",
+  whatsapp: "573012711443",
+  whatsappDisplay: "301 271 1443",
   instagram: "https://www.instagram.com/amazingcollections_/",
   instagramHandle: "@amazingcollections_",
   adminEmail: "miguemontu23@gmail.com",
