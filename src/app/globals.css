@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-montserrat);
+  --color-ink: #111111;
+  --color-paper: #ffffff;
+  --color-mist: #f4f4f4;
+  --color-line: #e5e5e5;
+  --color-muted: #6b6b6b;
+  --color-accent: #5b1ff0; /* morado de la mascota */
+  --color-sale: #d0021b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Botones al estilo de tienda de moda: rectos, en mayúscula y con espaciado. */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition disabled:cursor-not-allowed disabled:opacity-40;
+}
+@utility btn-dark {
+  @apply btn bg-ink text-white hover:bg-neutral-800;
+}
+@utility btn-light {
+  @apply btn border border-ink bg-white text-ink hover:bg-ink hover:text-white;
+}
+@utility input {
+  @apply w-full border border-line bg-white px-3.5 py-3 text-sm outline-none transition placeholder:text-neutral-400 focus:border-ink;
+}
+@utility label {
+  @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-700;
+}
+@utility eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-muted;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}

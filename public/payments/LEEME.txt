@@ -1,0 +1,1 @@
+Guarda aqui nequi-qr.png y bancolombia-qr.png y activa su ruta en src/config/store.ts
