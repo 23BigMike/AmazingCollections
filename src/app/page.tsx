@@ -18,36 +18,17 @@ export default async function Home() {
   return (
     <>
       {/* Banner principal */}
-      <section className="relative overflow-hidden bg-black text-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-14 md:grid-cols-2 md:px-8 md:py-20">
-          <div className="relative z-10 space-y-7">
-            <p className="eyebrow text-neutral-400">Figuras de colecciÃ³n Â· Colombia</p>
-            <Image src="/brand/logo-slogan-white.png" alt={store.name} width={520} height={260} priority className="h-auto w-full max-w-md" />
-            <p className="max-w-md text-sm leading-relaxed text-neutral-300">
-              Marvel Legends, DC Multiverse, Transformers Studio Series y Funko Pop! originales. Encuentra a tus
-              hÃ©roes favoritos y llÃ©valos a tu colecciÃ³n.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/tienda" className="btn bg-white text-ink hover:bg-neutral-200">
-                Comprar ahora
-              </Link>
-              <Link href="/coleccion/marvel" className="btn border border-white text-white hover:bg-white hover:text-ink">
-                Ver Marvel
-              </Link>
-            </div>
-          </div>
-          <div className="relative grid h-[340px] grid-cols-3 items-end md:h-[520px]">
-            {[
-              "/products/amazing-spider-man-marvel-legends-no-way-home/01.webp",
-              "/products/iron-man-mark-iii-marvel-legends/02.webp",
-              "/products/punisher-marvel-legends/02.webp",
-            ].map((src, i) => (
-              <div key={src} className={`relative h-full ${i === 1 ? "z-10 scale-110" : "opacity-80"}`}>
-                <Image src={src} alt="" fill priority sizes="(max-width: 768px) 33vw, 20vw" className="object-cover object-center" />
-              </div>
-            ))}
-          </div>
-        </div>
+      <section className="bg-black">
+        <Link href="/tienda" aria-label="Ver la tienda" className="relative block aspect-[16/9] w-full">
+          <Image
+            src="/brand/banner-principal.webp"
+            alt={`${store.name}: Marvel Legends, McFarlane Toys, S.H.Figuarts y Hot Wheels`}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </Link>
       </section>
 
       {/* Colecciones */}
@@ -82,8 +63,8 @@ export default async function Home() {
       {/* Destacados */}
       <section className="mx-auto max-w-7xl px-4 md:px-8">
         <div className="mb-8 text-center">
-          <p className="eyebrow">ReciÃ©n llegados</p>
-          <h2 className="mt-2 text-lg font-bold uppercase tracking-[0.2em] md:text-xl">Lo mÃ¡s buscado</h2>
+          <p className="eyebrow">Recién llegados</p>
+          <h2 className="mt-2 text-lg font-bold uppercase tracking-[0.2em] md:text-xl">Lo más buscado</h2>
         </div>
         <ProductGrid products={featured.slice(0, 8)} />
         <div className="mt-12 text-center">
@@ -107,12 +88,12 @@ export default async function Home() {
         <div className="flex flex-col justify-center gap-5 bg-ink px-8 py-14 text-white md:px-14">
           <p className="eyebrow text-neutral-400">Studio Series</p>
           <h2 className="text-2xl font-bold uppercase leading-tight tracking-[0.12em] md:text-4xl">
-            MÃ¡s que robots.
+            Más que robots.
             <br />
             Leyendas que se transforman.
           </h2>
           <p className="max-w-md text-sm leading-relaxed text-neutral-300">
-            Nemesis Prime, Ironhide, Bumblebee y Sideswipe, con el detalle de las pelÃ­culas y el videojuego.
+            Nemesis Prime, Ironhide, Bumblebee y Sideswipe, con el detalle de las películas y el videojuego.
           </p>
           <Link href="/coleccion/transformers" className="btn w-fit bg-white text-ink hover:bg-neutral-200">
             Ver Transformers
@@ -128,9 +109,9 @@ export default async function Home() {
           </div>
           <div className="space-y-5">
             <p className="eyebrow text-white/70">La mascota de la tienda</p>
-            <h2 className="text-2xl font-bold uppercase tracking-[0.12em] md:text-4xl">El guardiÃ¡n del multiverso</h2>
+            <h2 className="text-2xl font-bold uppercase tracking-[0.12em] md:text-4xl">El guardián del multiverso</h2>
             <p className="max-w-md text-sm leading-relaxed text-white/85">
-              Viaja entre universos buscando las mejores figuras para tu colecciÃ³n. SÃ­guenos en Instagram y entÃ©rate
+              Viaja entre universos buscando las mejores figuras para tu colección. Síguenos en Instagram y entérate
               primero de los nuevos lanzamientos.
             </p>
             <a href={store.instagram} target="_blank" rel="noopener noreferrer" className="btn w-fit bg-white text-ink hover:bg-neutral-200">
@@ -143,9 +124,9 @@ export default async function Home() {
       {/* Beneficios */}
       <section className="mx-auto grid max-w-7xl gap-8 px-4 pt-16 text-center md:grid-cols-3 md:px-8">
         {[
-          ["EnvÃ­os a toda Colombia", "Te confirmamos el costo y la guÃ­a por WhatsApp."],
+          ["Envíos a toda Colombia", "Te confirmamos el costo y la guía por WhatsApp."],
           ["Paga con Nequi o Bancolombia", "Escanea el QR, sube tu comprobante y listo."],
-          ["AsesorÃ­a personalizada", `EscrÃ­benos al ${store.whatsappDisplay} y te ayudamos.`],
+          ["Asesoría personalizada", `Escríbenos al ${store.whatsappDisplay} y te ayudamos.`],
         ].map(([title, text]) => (
           <div key={title} className="border border-line px-6 py-8">
             <h3 className="text-[12px] font-bold uppercase tracking-[0.2em]">{title}</h3>
