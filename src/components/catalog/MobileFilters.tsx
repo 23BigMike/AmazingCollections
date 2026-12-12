@@ -15,7 +15,7 @@ export default function MobileFilters({ active, children }: { active: number; ch
     <>
       <button
         onClick={() => setOpenAt(url)}
-        className="flex items-center gap-2 border border-ink px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] lg:hidden"
+        className="flex h-11 w-full items-center justify-center gap-2 border border-ink px-4 text-[11px] font-semibold uppercase tracking-[0.16em] lg:hidden"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="h-4 w-4" aria-hidden>
           <path d="M4 6h16M7 12h10M10 18h4" />
@@ -27,7 +27,7 @@ export default function MobileFilters({ active, children }: { active: number; ch
         <div className={`absolute inset-0 bg-black/40 transition-opacity ${open ? "opacity-100" : "opacity-0"}`} onClick={() => setOpenAt(null)} />
         <aside
           className={`absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col bg-paper transition-transform duration-300 ${
-            open ? "translate-x-0" : "-translate-x-full"
+            open ? "translate-x-0" : "invisible -translate-x-full"
           }`}
           aria-label="Filtros"
         >

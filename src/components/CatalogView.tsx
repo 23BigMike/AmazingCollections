@@ -106,12 +106,12 @@ export default function CatalogView({ title, description, products, params, base
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-14">
+    <div className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-14">
       <nav className="mb-6 text-[11px] uppercase tracking-[0.16em] text-muted">
         <Link href="/" className="hover:text-ink">Inicio</Link> / <span className="text-ink">{title}</span>
       </nav>
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold uppercase tracking-[0.18em] md:text-3xl">{title}</h1>
+      <div className="mb-6 md:mb-8">
+        <h1 className="text-xl font-bold uppercase tracking-[0.18em] md:text-3xl">{title}</h1>
         {description && <p className="mt-3 max-w-2xl text-sm text-muted">{description}</p>}
         {params.buscar && (
           <p className="mt-3 text-sm">
@@ -127,18 +127,19 @@ export default function CatalogView({ title, description, products, params, base
         </aside>
 
         <div>
-          <div className="mb-6 flex items-center justify-between gap-3 border-y border-line py-3">
-            <div className="flex items-center gap-4">
-              <Suspense>
-                <MobileFilters active={active.length}>{panel}</MobileFilters>
-              </Suspense>
-              <span className="text-[11px] uppercase tracking-[0.16em] text-muted">
-                {visible.length} {visible.length === 1 ? "producto" : "productos"}
-              </span>
-            </div>
+          <div className="mb-6 grid grid-cols-2 gap-3 lg:flex lg:items-center lg:justify-between lg:border-y lg:border-line lg:py-3">
+            <Suspense>
+              <MobileFilters active={active.length}>{panel}</MobileFilters>
+            </Suspense>
+            <span className="hidden text-[11px] uppercase tracking-[0.16em] text-muted lg:inline">
+              {visible.length} {visible.length === 1 ? "producto" : "productos"}
+            </span>
             <Suspense>
               <SortSelect />
             </Suspense>
+            <span className="col-span-2 text-center text-[11px] uppercase tracking-[0.16em] text-muted lg:hidden">
+              {visible.length} {visible.length === 1 ? "producto" : "productos"}
+            </span>
           </div>
 
           {active.length > 0 && (

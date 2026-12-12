@@ -52,7 +52,7 @@ export default async function Home() {
       </section>
 
       {/* Colecciones */}
-      <section id="colecciones" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 md:px-8">
+      <section id="colecciones" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 md:px-8 md:py-16">
         <div className="mb-8 flex items-end justify-between">
           <h2 className="text-lg font-bold uppercase tracking-[0.2em] md:text-xl">Colecciones</h2>
           <Link href="/tienda" className="text-[11px] font-semibold uppercase tracking-[0.18em] underline underline-offset-4">
@@ -67,11 +67,11 @@ export default async function Home() {
                 alt={c.name}
                 fill
                 sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-contain p-6 mix-blend-multiply transition duration-700 group-hover:scale-105"
+                className="object-contain p-4 pb-12 mix-blend-multiply transition duration-700 group-hover:scale-105 md:p-6 md:pb-16"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5 pt-16">
-                <h3 className="text-base font-bold uppercase tracking-[0.2em] text-white md:text-lg">{c.name}</h3>
-                <span className="mt-1 inline-block text-[11px] uppercase tracking-[0.18em] text-white/80 underline underline-offset-4">
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent p-3 pt-12 md:p-5 md:pt-16">
+                <h3 className="truncate text-[13px] font-bold uppercase tracking-[0.12em] text-white md:text-lg md:tracking-[0.2em]">{c.name}</h3>
+                <span className="mt-1 inline-block text-[10px] uppercase tracking-[0.18em] text-white/80 underline underline-offset-4 md:text-[11px]">
                   Comprar
                 </span>
               </div>
@@ -142,15 +142,20 @@ export default async function Home() {
       </section>
 
       {/* Beneficios */}
-      <section className="mx-auto grid max-w-7xl gap-8 px-4 pt-16 text-center md:grid-cols-3 md:px-8">
+      <section className="mx-auto grid max-w-7xl px-4 pt-12 md:grid-cols-3 md:gap-8 md:px-8 md:pt-16">
         {[
-          ["Envíos a toda Colombia", "Te confirmamos el costo y la guía por WhatsApp."],
-          ["Paga con Nequi o Bancolombia", "Escanea el QR, sube tu comprobante y listo."],
-          ["Asesoría personalizada", `Escríbenos al ${store.whatsappDisplay} y te ayudamos.`],
-        ].map(([title, text]) => (
-          <div key={title} className="border border-line px-6 py-8">
-            <h3 className="text-[12px] font-bold uppercase tracking-[0.2em]">{title}</h3>
-            <p className="mt-2 text-sm text-muted">{text}</p>
+          ["M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", "Envíos a toda Colombia", "Te confirmamos el costo y la guía por WhatsApp."],
+          ["M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2", "Paga con Nequi o Bancolombia", "Escanea el QR, sube tu comprobante y listo."],
+          ["M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z", "Asesoría personalizada", `Escríbenos al ${store.whatsappDisplay} y te ayudamos.`],
+        ].map(([icon, title, text]) => (
+          <div key={title} className="flex items-center gap-4 border-b border-line py-5 last:border-b-0 md:flex-col md:border md:px-6 md:py-8 md:text-center md:last:border-b">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinejoin="round" className="h-8 w-8 shrink-0" aria-hidden>
+              <path d={icon} />
+            </svg>
+            <div>
+              <h3 className="text-[12px] font-bold uppercase tracking-[0.16em] md:tracking-[0.2em]">{title}</h3>
+              <p className="mt-1 text-[13px] text-muted md:mt-2 md:text-sm">{text}</p>
+            </div>
           </div>
         ))}
       </section>

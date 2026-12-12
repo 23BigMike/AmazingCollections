@@ -31,8 +31,8 @@ export default function ProductCard({ product, priority = false }: { product: Pr
         </div>
       </div>
       <div className="mt-3 space-y-1">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">{product.line}</p>
-        <h3 className="text-[13px] font-medium leading-snug">{product.name}</h3>
+        <p className="truncate text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">{product.line}</p>
+        <h3 className="line-clamp-2 min-h-[2.75em] text-[13px] font-medium leading-snug">{product.name}</h3>
         <Price product={product} className="text-[13px] font-semibold" />
       </div>
     </Link>
@@ -44,7 +44,7 @@ export function ProductGrid({ products }: { products: Product[] }) {
     return <p className="py-20 text-center text-sm text-muted">No encontramos productos con esos filtros.</p>;
   }
   return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4 md:gap-x-6">
+    <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-6 md:gap-y-10 lg:grid-cols-4">
       {products.map((p, i) => (
         <ProductCard key={p.id} product={p} priority={i < 4} />
       ))}

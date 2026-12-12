@@ -5,10 +5,10 @@ import { InstagramIcon, WhatsAppIcon } from "./icons";
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-transparent bg-black text-white dark:border-line">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 md:grid-cols-4 md:px-8">
-        <div className="md:col-span-1">
-          <Image src="/brand/logo-slogan-white.png" alt={store.name} width={220} height={110} className="h-auto w-48" />
+    <footer className="mt-16 border-t border-transparent bg-black text-white md:mt-24 dark:border-line">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-12 md:grid-cols-4 md:gap-12 md:px-8 md:py-16">
+        <div className="col-span-2 flex justify-center border-b border-white/10 pb-8 md:col-span-1 md:block md:border-0 md:pb-0">
+          <Image src="/brand/logo-slogan-white.png" alt={store.name} width={220} height={110} className="h-auto w-40 md:w-48" />
         </div>
         <div>
           <h3 className="mb-5 text-[11px] font-bold uppercase tracking-[0.24em] text-neutral-400">Colecciones</h3>
@@ -31,9 +31,9 @@ export default function Footer() {
             <li><Link href="/politica-de-privacidad" className="hover:underline">Política de privacidad</Link></li>
           </ul>
         </div>
-        <div>
+        <div className="col-span-2 border-t border-white/10 pt-8 md:col-span-1 md:border-0 md:pt-0">
           <h3 className="mb-5 text-[11px] font-bold uppercase tracking-[0.24em] text-neutral-400">Contáctanos</h3>
-          <ul className="space-y-3 text-sm">
+          <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm md:block md:space-y-3">
             <li>
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:underline">
                 <WhatsAppIcon className="h-4 w-4" /> {store.whatsappDisplay}

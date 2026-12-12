@@ -26,7 +26,7 @@ export default async function ProductPage({ params }: PageProps<"/producto/[slug
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-12">
-      <nav className="mb-6 text-[11px] uppercase tracking-[0.16em] text-muted">
+      <nav className="mb-5 truncate text-[11px] uppercase tracking-[0.16em] text-muted">
         <Link href="/" className="hover:text-ink">Inicio</Link> /{" "}
         <Link href={`/coleccion/${product.category}`} className="hover:text-ink">{categoryName(product.category)}</Link> /{" "}
         <span className="text-ink">{product.name}</span>
