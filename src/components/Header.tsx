@@ -36,7 +36,7 @@ export default function Header() {
       <div className="bg-black px-4 py-2 text-center text-[11px] font-medium uppercase tracking-[0.2em] text-white dark:border-b dark:border-line">
         {store.announcement}
       </div>
-      <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
+      <header className="sticky top-0 z-40 bg-accent text-white shadow-[0_1px_0_rgba(255,255,255,0.08)]">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:h-20 md:px-8">
           <div className="flex flex-1 items-center gap-6">
             <button className="lg:hidden" onClick={() => setMenuOpen(true)} aria-label="Abrir menú">
@@ -58,8 +58,7 @@ export default function Header() {
           </div>
 
           <Link href="/" aria-label={`${store.name} — inicio`} className="shrink-0">
-            <Image src="/brand/logo-black.png" alt={store.name} width={150} height={60} priority className="h-11 w-auto md:h-14 dark:hidden" />
-            <Image src="/brand/logo-white.png" alt={store.name} width={150} height={60} priority className="hidden h-11 w-auto md:h-14 dark:block" />
+            <Image src="/brand/logo-white.png" alt={store.name} width={150} height={60} priority className="h-11 w-auto md:h-14" />
           </Link>
 
           <div className="flex flex-1 items-center justify-end gap-4 md:gap-5">
@@ -73,7 +72,7 @@ export default function Header() {
             <button onClick={() => setOpen(true)} aria-label="Abrir carrito" className="relative">
               <BagIcon />
               {count > 0 && (
-                <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[10px] font-bold text-paper">
+                <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-accent">
                   {count}
                 </span>
               )}
