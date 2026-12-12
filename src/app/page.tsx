@@ -21,12 +21,12 @@ export default async function Home() {
       <section className="relative isolate overflow-hidden bg-black text-white">
         <Link href="/tienda?personaje=doctor-doom" aria-label="Ver la colección de Doctor Doom" className="absolute inset-0 z-0">
           <Image
-            src="/brand/banner-doom.webp"
+            src="/brand/banner-doom-v2.webp"
             alt="Doctor Doom entre humo verde — Avengers: Doomsday"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[50%_35%]"
+            className="object-cover object-[50%_15%]"
           />
           {/* Sombra para que el texto se lea sobre la imagen */}
           <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent md:bg-gradient-to-r md:from-black/75 md:via-black/20" />
