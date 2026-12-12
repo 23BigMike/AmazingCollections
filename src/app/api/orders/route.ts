@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { paymentMethods } from "@/config/store";
 import { departments } from "@/data/departments";
-import { sendNewOrderEmail } from "@/lib/email";
+import { sendNewOrderEmail, sendOrderConfirmationEmail } from "@/lib/email";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
 import type { Order, OrderItem, Product } from "@/lib/types";
@@ -117,6 +117,11 @@ export async function POST(request: Request) {
     await sendNewOrderEmail(order as Order, { filename: `comprobante-pedido-${order.order_number}.${ext}`, content: buffer });
   } catch (err) {
     console.error("No se pudo enviar el correo del pedido", err);
+  }
+  try {
+    await sendOrderConfirmationEmail(order as Order);
+  } catch (err) {
+    console.error("No se pudo enviar la confirmación al cliente", err);
   }
 
   return NextResponse.json({ orderNumber: order.order_number });

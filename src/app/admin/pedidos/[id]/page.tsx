@@ -9,9 +9,10 @@ import { createAdminClient, createClient } from "@/lib/supabase/server";
 import type { Order } from "@/lib/types";
 import { updateOrder } from "../../actions";
 
-export default async function AdminOrderPage({ params }: PageProps<"/admin/pedidos/[id]">) {
+export default async function AdminOrderPage({ params, searchParams }: PageProps<"/admin/pedidos/[id]">) {
   await requireSuperadmin();
   const { id } = await params;
+  const { correo, guardado } = await searchParams;
   const supabase = await createClient();
   const { data } = await supabase.from("orders").select("*").eq("id", id).maybeSingle();
   if (!data) notFound();
@@ -108,6 +109,10 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/pedid
 
           <section className="border border-line p-6">
             <h2 className="mb-4 text-[12px] font-bold uppercase tracking-[0.2em]">Actualizar pedido</h2>
+            {correo === "enviado" && <p className="mb-4 bg-green-100 p-3 text-xs text-green-900 dark:bg-green-500/20 dark:text-green-200">Cambios guardados y correo enviado al cliente ({order.email}).</p>}
+            {correo === "sin-clave" && <p className="mb-4 bg-amber-100 p-3 text-xs text-amber-900 dark:bg-amber-500/20 dark:text-amber-200">Cambios guardados, pero no se envió el correo: falta configurar RESEND_API_KEY.</p>}
+            {correo === "error" && <p className="mb-4 bg-amber-100 p-3 text-xs text-amber-900 dark:bg-amber-500/20 dark:text-amber-200">Cambios guardados, pero Resend no pudo enviar el correo al cliente. Revisa que tu dominio esté verificado en Resend.</p>}
+            {guardado && !correo && <p className="mb-4 bg-mist p-3 text-xs">Cambios guardados.</p>}
             <form action={updateOrder} className="space-y-4">
               <input type="hidden" name="id" value={order.id} />
               <div>
@@ -122,6 +127,15 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/pedid
                 <label className="label" htmlFor="admin_notes">Notas internas (guía de envío, etc.)</label>
                 <textarea id="admin_notes" name="admin_notes" rows={4} defaultValue={order.admin_notes ?? ""} className="input" />
               </div>
+              <div>
+                <label className="label" htmlFor="customer_message">Mensaje para el cliente (opcional)</label>
+                <textarea id="customer_message" name="customer_message" rows={3} placeholder="Ej.: Tu guía de Servientrega es 123456789" className="input" />
+                <p className="mt-1 text-xs text-muted">Va dentro del correo de cambio de estado. Las notas internas nunca se envían.</p>
+              </div>
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" name="notify" defaultChecked className="h-4 w-4 accent-current" />
+                Avisar al cliente por correo si cambia el estado
+              </label>
               <button className="btn-dark w-full">Guardar cambios</button>
             </form>
           </section>

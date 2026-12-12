@@ -3,6 +3,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { categories, orderStatuses } from "@/config/store";
 import { requireSuperadmin } from "@/lib/auth";
+import { sendOrderStatusEmail } from "@/lib/email";
+import type { Order } from "@/lib/types";
 import { createClient } from "@/lib/supabase/server";
 
 export async function updateOrder(form: FormData) {
@@ -11,12 +13,23 @@ export async function updateOrder(form: FormData) {
   const status = String(form.get("status"));
   if (!orderStatuses.some((s) => s.id === status)) return;
   const supabase = await createClient();
-  await supabase
+  const { data: before } = await supabase.from("orders").select("status").eq("id", id).maybeSingle();
+  const { data: order } = await supabase
     .from("orders")
     .update({ status, admin_notes: String(form.get("admin_notes") ?? "").slice(0, 2000) || null })
-    .eq("id", id);
+    .eq("id", id)
+    .select("*")
+    .maybeSingle();
   revalidatePath("/admin");
   revalidatePath(`/admin/pedidos/${id}`);
+
+  // Si cambió el estado y se pidió avisar, se le envía el correo al cliente.
+  const message = String(form.get("customer_message") ?? "").trim().slice(0, 1000);
+  if (order && before && before.status !== status && form.get("notify") === "on") {
+    const result = await sendOrderStatusEmail(order as Order, message || undefined);
+    redirect(`/admin/pedidos/${id}?correo=${result.ok ? "enviado" : result.reason}`);
+  }
+  redirect(`/admin/pedidos/${id}?guardado=1`);
 }
 
 const slugify = (s: string) =>
