@@ -6,7 +6,6 @@ export const store = {
   whatsappDisplay: "301 271 1443",
   instagram: "https://www.instagram.com/amazingcollections_/",
   instagramHandle: "@amazingcollections_",
-  adminEmail: "miguemontu23@gmail.com",
   announcement: "Envíos a toda Colombia · Paga con Nequi o Bancolombia",
   shippingNote: "El costo del envío se confirma por WhatsApp según tu ciudad.",
 };

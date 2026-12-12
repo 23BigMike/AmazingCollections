@@ -18,11 +18,8 @@ create table if not exists public.profiles (
   created_at timestamptz not null default now()
 );
 
--- Correo del superadministrador. Cambiarlo aquí si algún día cambia.
-create or replace function public.superadmin_email()
-returns text language sql immutable as $$ select 'miguemontu23@gmail.com'::text $$;
-
--- Crea el perfil automáticamente cuando alguien se registra.
+-- Crea el perfil automáticamente cuando alguien se registra (siempre como cliente).
+-- El superadministrador se asigna a mano una sola vez (ver README), así su correo no queda escrito en el proyecto.
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
@@ -30,7 +27,7 @@ begin
   values (
     new.id,
     new.email,
-    case when lower(new.email) = public.superadmin_email() then 'superadmin' else 'customer' end,
+    'customer',
     new.raw_user_meta_data ->> 'full_name'
   )
   on conflict (id) do nothing;
@@ -172,10 +169,8 @@ drop policy if exists "comprobantes: admin ve" on storage.objects;
 create policy "comprobantes: admin ve" on storage.objects
   for select using (bucket_id = 'receipts' and public.is_superadmin());
 
--- Si el superadministrador ya se había registrado antes de correr este script:
-insert into public.profiles (id, email, role)
-select id, email, 'superadmin' from auth.users where lower(email) = public.superadmin_email()
-on conflict (id) do update set role = 'superadmin';
+-- Superadministrador: se asigna a mano una sola vez en SQL Editor (no se guarda aquí):
+--   update public.profiles set role = 'superadmin' where lower(email) = lower('TU-CORREO');
 
 -- ---------- Permisos de acceso (los proyectos nuevos de Supabase no los dan por defecto) ----------
 -- Las reglas RLS de arriba siguen limitando qué filas puede ver o cambiar cada quien.

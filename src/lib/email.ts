@@ -1,5 +1,6 @@
 import "server-only";
 import { Resend } from "resend";
+import { adminEmail } from "@/config/admin";
 import { paymentMethods, store } from "@/config/store";
 import { formatCOP, formatDate } from "@/lib/format";
 import type { Order } from "@/lib/types";
@@ -12,6 +13,11 @@ export async function sendNewOrderEmail(order: Order, receipt?: { filename: stri
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.warn("RESEND_API_KEY no está configurada: no se envió el correo del pedido", order.order_number);
+    return;
+  }
+  const to = adminEmail();
+  if (!to) {
+    console.warn("ORDER_EMAIL_TO no está configurada: no se envió el correo del pedido", order.order_number);
     return;
   }
   const resend = new Resend(apiKey);
@@ -61,7 +67,7 @@ export async function sendNewOrderEmail(order: Order, receipt?: { filename: stri
 
   const { error } = await resend.emails.send({
     from: process.env.ORDER_EMAIL_FROM ?? `${store.name} <onboarding@resend.dev>`,
-    to: process.env.ORDER_EMAIL_TO ?? store.adminEmail,
+    to,
     replyTo: order.email,
     subject: `Nuevo pedido #${order.order_number} — ${order.customer_name} — ${formatCOP(order.total)}`,
     html,
@@ -158,7 +164,7 @@ async function sendToCustomer(order: Order, subject: string, html: string): Prom
   const { error } = await new Resend(apiKey).emails.send({
     from: process.env.ORDER_EMAIL_FROM ?? `${store.name} <onboarding@resend.dev>`,
     to: order.email,
-    replyTo: process.env.ORDER_EMAIL_TO ?? store.adminEmail,
+    replyTo: adminEmail(),
     subject,
     html,
   });
