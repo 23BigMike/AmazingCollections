@@ -49,6 +49,7 @@ export async function getProducts(filter: Filter = {}): Promise<Product[]> {
   const byPrice = (a: Product, b: Product) => (a.price ?? Infinity) - (b.price ?? Infinity);
   if (filter.sort === "precio-asc") list = [...list].sort(byPrice);
   if (filter.sort === "precio-desc") list = [...list].sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
+  if (filter.sort === "nuevos") list = [...list].sort((a, b) => (b.created_at ?? "").localeCompare(a.created_at ?? ""));
   if (filter.sort === "nombre") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "es"));
   return list;
 }
