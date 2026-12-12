@@ -19,6 +19,13 @@ export default async function GraciasPage({ searchParams }: PageProps<"/checkout
         Vamos a verificar tu comprobante de pago y te confirmaremos el pedido y el costo del envío por WhatsApp o
         correo electrónico.
       </p>
+      <p className="mt-3 text-sm leading-relaxed text-muted">
+        Guarda tu número de pedido: con él y tu cédula puedes{" "}
+        <Link href={number ? `/pedido?n=${number}` : "/pedido"} className="font-semibold text-ink underline">
+          consultar el estado de tu pedido
+        </Link>{" "}
+        cuando quieras.
+      </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <a
           href={whatsappLink(`¡Hola! Acabo de hacer el pedido #${number} en la tienda.`)}

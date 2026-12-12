@@ -25,7 +25,8 @@ export default function Footer() {
         <div>
           <h3 className="mb-5 text-[11px] font-bold uppercase tracking-[0.24em] text-neutral-400">Ayuda</h3>
           <ul className="space-y-3 text-sm">
-            <li><Link href="/cuenta" className="hover:underline">Mi cuenta y pedidos</Link></li>
+            <li><Link href="/pedido" className="hover:underline">Consultar mi pedido</Link></li>
+            <li><Link href="/cuenta" className="hover:underline">Mi cuenta</Link></li>
             <li><Link href="/envios-y-cambios" className="hover:underline">Envíos y cambios</Link></li>
             <li><Link href="/politica-de-privacidad" className="hover:underline">Política de privacidad</Link></li>
           </ul>

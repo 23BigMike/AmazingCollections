@@ -121,6 +121,9 @@ export default function Header() {
             <Link href="/cuenta" className="border-b border-line px-5 py-4 text-sm font-semibold uppercase tracking-[0.16em]">
               Mi cuenta
             </Link>
+            <Link href="/pedido" className="border-b border-line px-5 py-4 text-sm font-semibold uppercase tracking-[0.16em]">
+              Consultar mi pedido
+            </Link>
           </nav>
         </aside>
       </div>
