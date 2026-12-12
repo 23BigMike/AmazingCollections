@@ -58,7 +58,7 @@ export default function Header() {
           </div>
 
           <Link href="/" aria-label={`${store.name} — inicio`} className="shrink-0">
-            <Image src="/brand/logo-white.png" alt={store.name} width={150} height={60} priority className="h-11 w-auto md:h-14" />
+            <Image src="/brand/mascota-logo.png" alt={store.name} width={106} height={120} priority className="h-[52px] w-auto transition duration-300 hover:-rotate-6 hover:scale-105 md:h-[68px]" />
           </Link>
 
           <div className="flex flex-1 items-center justify-end gap-4 md:gap-5">
