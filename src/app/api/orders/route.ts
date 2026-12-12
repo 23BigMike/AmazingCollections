@@ -118,10 +118,13 @@ export async function POST(request: Request) {
   } catch (err) {
     console.error("No se pudo enviar el correo del pedido", err);
   }
-  try {
-    await sendOrderConfirmationEmail(order as Order);
-  } catch (err) {
-    console.error("No se pudo enviar la confirmación al cliente", err);
+  // Confirmación por correo al cliente: solo si CUSTOMER_EMAILS=on (requiere dominio verificado en Resend).
+  if (process.env.CUSTOMER_EMAILS === "on") {
+    try {
+      await sendOrderConfirmationEmail(order as Order);
+    } catch (err) {
+      console.error("No se pudo enviar la confirmación al cliente", err);
+    }
   }
 
   return NextResponse.json({ orderNumber: order.order_number });

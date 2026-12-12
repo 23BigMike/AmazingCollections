@@ -25,11 +25,14 @@ export async function updateOrder(form: FormData) {
 
   // Si cambió el estado y se pidió avisar, se le envía el correo al cliente.
   const message = String(form.get("customer_message") ?? "").trim().slice(0, 1000);
-  if (order && before && before.status !== status && form.get("notify") === "on") {
+  const changed = !!order && !!before && before.status !== status;
+  // Correos al cliente: solo si CUSTOMER_EMAILS=on (requiere dominio verificado en Resend).
+  if (changed && process.env.CUSTOMER_EMAILS === "on" && form.get("notify") === "on") {
     const result = await sendOrderStatusEmail(order as Order, message || undefined);
+    if (result.ok) redirect(`/admin/pedidos/${id}?guardado=estado&correo=enviado`);
     redirect(`/admin/pedidos/${id}?correo=${result.ok ? "enviado" : result.reason}`);
   }
-  redirect(`/admin/pedidos/${id}?guardado=1`);
+  redirect(`/admin/pedidos/${id}?guardado=${changed ? "estado" : "1"}`);
 }
 
 const slugify = (s: string) =>

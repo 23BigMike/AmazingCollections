@@ -2,9 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import StatusBadge from "@/components/StatusBadge";
-import { orderStatuses, paymentMethods } from "@/config/store";
+import { orderStatuses, paymentMethods, statusLabel } from "@/config/store";
 import { requireSuperadmin } from "@/lib/auth";
 import { formatCOP, formatDate } from "@/lib/format";
+import { customerWhatsAppLink, statusWhatsAppMessage } from "@/lib/whatsapp-messages";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
 import type { Order } from "@/lib/types";
 import { updateOrder } from "../../actions";
@@ -24,7 +25,8 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
     receiptUrl = signed?.signedUrl ?? null;
   }
   const isPdf = order.receipt_path?.endsWith(".pdf");
-  const phone = order.phone.replace(/\D/g, "").slice(-10);
+  const notifyLink = customerWhatsAppLink(order, statusWhatsAppMessage(order));
+  const customerEmails = process.env.CUSTOMER_EMAILS === "on";
   const method = paymentMethods.find((m) => m.id === order.payment_method)?.name ?? order.payment_method;
 
   return (
@@ -58,7 +60,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
               ))}
             </dl>
             <div className="mt-5 flex flex-wrap gap-3">
-              <a href={`https://wa.me/57${phone}?text=${encodeURIComponent(`¡Hola ${order.customer_name.split(" ")[0]}! Te escribimos de Amazing Collections sobre tu pedido #${order.order_number}.`)}`} target="_blank" rel="noopener noreferrer" className="btn-dark py-2.5">
+              <a href={customerWhatsAppLink(order, `¡Hola ${order.customer_name.split(" ")[0]}! Te escribimos de Amazing Collections sobre tu pedido #${order.order_number}.`)} target="_blank" rel="noopener noreferrer" className="btn-dark py-2.5">
                 WhatsApp al cliente
               </a>
               <a href={`mailto:${order.email}?subject=${encodeURIComponent(`Tu pedido #${order.order_number} en Amazing Collections`)}`} className="btn-light py-2.5">
@@ -108,11 +110,37 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
           </section>
 
           <section className="border border-line p-6">
+            <h2 className="mb-1 text-[12px] font-bold uppercase tracking-[0.2em]">Avisar al cliente por WhatsApp</h2>
+            <p className="mb-4 text-xs text-muted">Abre el chat del cliente con el mensaje ya escrito. Revísalo y dale Enviar.</p>
+            <a href={notifyLink} target="_blank" rel="noopener noreferrer" className="btn w-full bg-[#25D366] text-white hover:bg-[#1ebe5b]">
+              Avisar: {statusLabel(order.status)}
+            </a>
+            <details className="mt-4 text-sm">
+              <summary className="cursor-pointer text-[11px] font-semibold uppercase tracking-[0.14em] text-muted hover:text-ink">Ver el mensaje / otros mensajes</summary>
+              <p className="mt-3 whitespace-pre-line bg-mist p-3 text-xs leading-relaxed">{statusWhatsAppMessage(order)}</p>
+              <ul className="mt-3 space-y-1.5">
+                {orderStatuses.filter((s) => s.id !== order.status).map((s) => (
+                  <li key={s.id}>
+                    <a href={customerWhatsAppLink(order, statusWhatsAppMessage(order, s.id))} target="_blank" rel="noopener noreferrer" className="text-xs underline underline-offset-4">
+                      Mensaje de “{s.label}”
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </section>
+
+          <section className="border border-line p-6">
             <h2 className="mb-4 text-[12px] font-bold uppercase tracking-[0.2em]">Actualizar pedido</h2>
             {correo === "enviado" && <p className="mb-4 bg-green-100 p-3 text-xs text-green-900 dark:bg-green-500/20 dark:text-green-200">Cambios guardados y correo enviado al cliente ({order.email}).</p>}
             {correo === "sin-clave" && <p className="mb-4 bg-amber-100 p-3 text-xs text-amber-900 dark:bg-amber-500/20 dark:text-amber-200">Cambios guardados, pero no se envió el correo: falta configurar RESEND_API_KEY.</p>}
             {correo === "error" && <p className="mb-4 bg-amber-100 p-3 text-xs text-amber-900 dark:bg-amber-500/20 dark:text-amber-200">Cambios guardados, pero Resend no pudo enviar el correo al cliente. Revisa que tu dominio esté verificado en Resend.</p>}
             {guardado && !correo && <p className="mb-4 bg-mist p-3 text-xs">Cambios guardados.</p>}
+            {guardado === "estado" && (
+              <a href={notifyLink} target="_blank" rel="noopener noreferrer" className="mb-4 block bg-[#25D366]/15 p-3 text-xs font-semibold text-ink underline-offset-4 hover:underline">
+                El estado cambió a “{statusLabel(order.status)}”. Toca aquí para avisarle al cliente por WhatsApp →
+              </a>
+            )}
             <form action={updateOrder} className="space-y-4">
               <input type="hidden" name="id" value={order.id} />
               <div>
@@ -127,6 +155,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
                 <label className="label" htmlFor="admin_notes">Notas internas (guía de envío, etc.)</label>
                 <textarea id="admin_notes" name="admin_notes" rows={4} defaultValue={order.admin_notes ?? ""} className="input" />
               </div>
+              {customerEmails && (<>
               <div>
                 <label className="label" htmlFor="customer_message">Mensaje para el cliente (opcional)</label>
                 <textarea id="customer_message" name="customer_message" rows={3} placeholder="Ej.: Tu guía de Servientrega es 123456789" className="input" />
@@ -136,6 +165,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
                 <input type="checkbox" name="notify" defaultChecked className="h-4 w-4 accent-current" />
                 Avisar al cliente por correo si cambia el estado
               </label>
+              </>)}
               <button className="btn-dark w-full">Guardar cambios</button>
             </form>
           </section>
