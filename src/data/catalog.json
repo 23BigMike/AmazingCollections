@@ -1,5 +1,181 @@
 [
   {
+    "slug": "casco-electronico-iron-man-mark-lxxxv-marvel-legends",
+    "name": "Casco electrónico Iron Man Mark LXXXV — Marvel Legends",
+    "category": "marvel",
+    "line": "Marvel Legends · Réplica a escala real",
+    "featured": true,
+    "description": "La armadura Mark LXXXV es la última que usó Tony Stark, la que lo acompañó en la batalla final de Avengers: Endgame. Este casco reproduce su diseño rojo y dorado a escala real para que lo uses o lo exhibas como una pieza central de tu colección.\n\nEs un casco electrónico de la línea Marvel Legends: la careta se abre y se cierra con mecanismo motorizado y los ojos se iluminan con luces LED. Tiene acolchado interior ajustable para ponértelo. Viene en su caja de colección de The Infinity Saga. Recomendado para mayores de 14 años."
+  },
+  {
+    "slug": "cabeza-interactiva-deadpool-marvel-legends",
+    "name": "Cabeza interactiva de Deadpool — Marvel Legends",
+    "category": "marvel",
+    "line": "Marvel Legends · Premium Interactive Head",
+    "featured": true,
+    "description": "¡La cabeza de Deadpool habla! El mercenario bocón llega en versión de tamaño real con todo su humor y sus comentarios fuera de lugar, perfecta para la repisa de cualquier fan de Marvel.\n\nEsta cabeza interactiva premium tiene más de 600 frases y movimientos expresivos de ojos y cabeza, y se conecta a una app para desbloquear más funciones. Viene con su base de exhibición y en una caja con el estilo irreverente del personaje. Es un producto para adultos (18+), por el lenguaje de Deadpool. El cuerpo no está incluido… como dice la caja."
+  },
+  {
+    "slug": "funko-pop-doctor-doom-1636",
+    "name": "Funko Pop! Doctor Doom #1636 (Avengers: Doomsday)",
+    "category": "funko",
+    "line": "Funko Pop! Marvel",
+    "featured": true,
+    "description": "Víctor von Doom, el soberano de Latveria, es el gran villano de Avengers: Doomsday. Genio científico y hechicero, oculta su rostro detrás de su famosa máscara de hierro.\n\nEste Funko Pop! número 1636 lo muestra con su capa verde con capucha, su armadura plateada y los brazos cruzados. Es una figura bobblehead (cabeza que se mueve) de unos 9 cm, en su caja con ventana para coleccionistas."
+  },
+  {
+    "slug": "funko-pop-magneto-1640",
+    "name": "Funko Pop! Magneto #1640 (Avengers: Doomsday)",
+    "category": "funko",
+    "line": "Funko Pop! Marvel",
+    "featured": true,
+    "description": "Magneto, el amo del magnetismo, es uno de los mutantes más poderosos del universo Marvel y el eterno rival de los X-Men. Regresa a la pantalla grande en Avengers: Doomsday.\n\nEste Funko Pop! número 1640 lo muestra con su icónico casco morado, traje rojo y capa gris. Es una figura bobblehead (cabeza que se mueve) de unos 9 cm, en su caja con ventana para coleccionistas."
+  },
+  {
+    "slug": "funko-pop-gambit-1676",
+    "name": "Funko Pop! Gambit #1676 (Avengers: Doomsday)",
+    "category": "funko",
+    "line": "Funko Pop! Marvel",
+    "featured": true,
+    "description": "Gambit, el mutante cajún de los X-Men, carga de energía explosiva todo lo que toca, sobre todo sus cartas de póker. Llega al cine en Avengers: Doomsday.\n\nEste Funko Pop! número 1676 lo muestra con su gabardina café, sus ojos brillantes y su bastón con efecto de energía, lanzando una carta cargada. Es una figura bobblehead (cabeza que se mueve) de unos 9 cm, en su caja con ventana para coleccionistas."
+  },
+  {
+    "slug": "funko-pop-hulk-brand-new-day-1588",
+    "name": "Funko Pop! Hulk #1588 (Spider-Man: Brand New Day)",
+    "category": "funko",
+    "line": "Funko Pop! Marvel",
+    "featured": true,
+    "description": "Bruce Banner y su lado más salvaje, Hulk, llegan a Spider-Man: Brand New Day para enfrentarse al trepamuros. Fuerza bruta y furia en estado puro.\n\nEste Funko Pop! número 1588 muestra a Hulk con la ropa rasgada y el gesto furioso, listo para aplastar. Es una figura bobblehead (cabeza que se mueve) de unos 9 cm, en su caja con ventana para coleccionistas."
+  },
+  {
+    "slug": "funko-pop-captain-america-mjolnir-1198-glow",
+    "name": "Funko Pop! Captain America con Mjolnir #1198 (brilla en la oscuridad)",
+    "category": "funko",
+    "line": "Funko Pop! Marvel · Edición exclusiva",
+    "featured": true,
+    "description": "Uno de los momentos más épicos de Avengers: Endgame: Steve Rogers demuestra que es digno y levanta el Mjolnir, el martillo de Thor, para enfrentar a Thanos.\n\nEste Funko Pop! número 1198 muestra al Capitán América con su escudo, el Mjolnir y efectos de rayos que brillan en la oscuridad. Es una edición exclusiva, una figura bobblehead (cabeza que se mueve) de unos 9 cm sobre una base de efecto, en su caja con ventana."
+  },
+  {
+    "slug": "funko-pop-thor-endgame-1117-glow",
+    "name": "Funko Pop! Thor #1117 (Avengers: Endgame, brilla en la oscuridad)",
+    "category": "funko",
+    "line": "Funko Pop! Marvel · Edición exclusiva",
+    "featured": false,
+    "description": "Es el Thor de Avengers: Endgame, con su larga barba y cabello trenzado, cargado con el poder del trueno en ambas manos y los ojos encendidos por los rayos.\n\nEste Funko Pop! número 1117 es una edición exclusiva cuyos ojos y rayos brillan en la oscuridad. Es una figura bobblehead (cabeza que se mueve) de unos 9 cm, en su caja con ventana para coleccionistas."
+  },
+  {
+    "slug": "funko-pop-iron-spider-574",
+    "name": "Funko Pop! Iron Spider #574 (Avengers: Endgame)",
+    "category": "funko",
+    "line": "Funko Pop! Marvel",
+    "featured": false,
+    "description": "La armadura Iron Spider es el traje de alta tecnología que Tony Stark diseñó para Peter Parker, con patas mecánicas doradas que salen de la espalda. Así lo vimos en la batalla final de Avengers: Endgame.\n\nEste Funko Pop! número 574 muestra a Spider-Man con el traje Iron Spider y sus patas desplegadas. Es una figura bobblehead (cabeza que se mueve) de unos 9 cm, en su caja con ventana para coleccionistas."
+  },
+  {
+    "slug": "funko-pop-tony-stark-1672",
+    "name": "Funko Pop! Tony Stark #1672 (The Infinity Saga)",
+    "category": "funko",
+    "line": "Funko Pop! Marvel · The Infinity Saga",
+    "featured": false,
+    "description": "Antes de ser Iron Man, Tony Stark fue capturado y construyó su primer reactor ARC para mantenerse con vida. Este Funko Pop! rinde homenaje al hombre detrás de la armadura.\n\nEl Funko Pop! número 1672 de la colección The Infinity Saga lo muestra con sus gafas oscuras, la camiseta rasgada y el reactor ARC en el pecho. Es una figura bobblehead (cabeza que se mueve) de unos 9 cm, en su caja con ventana para coleccionistas."
+  },
+  {
+    "slug": "funko-pop-iron-man-mark-2-1674-glow",
+    "name": "Funko Pop! Iron Man Mark 2 #1674 (brilla en la oscuridad)",
+    "category": "funko",
+    "line": "Funko Pop! Marvel · The Infinity Saga",
+    "featured": false,
+    "description": "La Mark 2 fue el prototipo plateado que Tony Stark construyó en su taller en Iron Man (2008) antes de crear la armadura roja y dorada. Con ella hizo su primer vuelo de prueba.\n\nEste Funko Pop! número 1674 de la colección The Infinity Saga reproduce su acabado metálico plateado, con los ojos, el reactor y los repulsores que brillan en la oscuridad. Es una figura bobblehead (cabeza que se mueve) de unos 9 cm, en su caja con ventana."
+  },
+  {
+    "slug": "funko-pop-ultron-mark-1-1663-glow",
+    "name": "Funko Pop! Ultron Mark 1 #1663 (brilla en la oscuridad)",
+    "category": "funko",
+    "line": "Funko Pop! Marvel · The Infinity Saga",
+    "featured": false,
+    "description": "Ultron es la inteligencia artificial creada por Tony Stark y Bruce Banner que se volvió contra la humanidad en Avengers: Era de Ultrón. Su primer cuerpo, la Mark 1, era un robot dañado y aterrador armado con piezas de los Iron Legion.\n\nEste Funko Pop! número 1663 de la colección The Infinity Saga lo muestra con su cabeza dorada maltratada y ojos que brillan en la oscuridad. Es una figura bobblehead (cabeza que se mueve) de unos 9 cm, en su caja con ventana."
+  },
+  {
+    "slug": "funko-pop-vision-1664",
+    "name": "Funko Pop! Vision #1664 (The Infinity Saga)",
+    "category": "funko",
+    "line": "Funko Pop! Marvel · The Infinity Saga",
+    "featured": false,
+    "description": "Vision nació en Avengers: Era de Ultrón como un ser sintético con la Gema de la Mente en su frente. Fue tan digno que pudo levantar el Mjolnir, el martillo de Thor.\n\nEste Funko Pop! número 1664 de la colección The Infinity Saga lo muestra con su capa, su traje verde y dorado, y el Mjolnir en la mano. Es una figura bobblehead (cabeza que se mueve) de unos 9 cm, en su caja con ventana para coleccionistas."
+  },
+  {
+    "slug": "funko-pop-venom-spider-man-2-gamerverse-972",
+    "name": "Funko Pop! Venom #972 (Marvel's Spider-Man 2)",
+    "category": "funko",
+    "line": "Funko Pop! Gamerverse",
+    "featured": false,
+    "description": "En el videojuego Marvel's Spider-Man 2, Venom es la gran amenaza que enfrentan Peter Parker y Miles Morales: un simbionte gigante con colmillos enormes y su temible lengua.\n\nEste Funko Pop! número 972 de la colección Gamerverse lo muestra con sus tentáculos de simbionte y la boca abierta. Es una figura bobblehead (cabeza que se mueve) sobre base transparente, en su caja con ventana para coleccionistas."
+  },
+  {
+    "slug": "funko-pop-invincible-1499",
+    "name": "Funko Pop! Invincible #1499",
+    "category": "funko",
+    "line": "Funko Pop! Television · Invincible",
+    "featured": true,
+    "description": "Mark Grayson es un adolescente que hereda los poderes de su padre, Omni-Man, el superhéroe más poderoso de la Tierra, y se convierte en Invincible. Es el protagonista de la serie animada Invincible de Amazon.\n\nEste Funko Pop! número 1499 lo muestra con su clásico traje amarillo, negro y azul. Es una figura de vinilo de unos 9 cm, en su caja con ventana para coleccionistas."
+  },
+  {
+    "slug": "funko-pop-omni-man-1500",
+    "name": "Funko Pop! Omni-Man #1500",
+    "category": "funko",
+    "line": "Funko Pop! Television · Invincible",
+    "featured": true,
+    "description": "Nolan Grayson, Omni-Man, es el héroe más poderoso de la Tierra y el padre de Invincible… hasta que se revela su verdadera misión como viltrumita. Es uno de los personajes más impactantes de la serie Invincible de Amazon.\n\nEste Funko Pop! número 1500 lo muestra con su traje blanco y rojo, su capa y su característico bigote, en pose de vuelo. Es una figura de vinilo de unos 9 cm, en su caja con ventana para coleccionistas."
+  },
+  {
+    "slug": "funko-pop-omni-man-1500-gamestop-exclusive",
+    "name": "Funko Pop! Omni-Man #1500 con daño de batalla (edición exclusiva)",
+    "category": "funko",
+    "line": "Funko Pop! Television · Invincible",
+    "featured": false,
+    "description": "La versión más brutal de Omni-Man, recreando las sangrientas batallas de la serie Invincible de Amazon, donde el viltrumita demostró su verdadero poder.\n\nEste Funko Pop! número 1500 es una edición exclusiva de GameStop con su traje y su rostro marcados por el daño de batalla. Es una figura de vinilo de unos 9 cm, en su caja con ventana y el sticker de edición exclusiva."
+  },
+  {
+    "slug": "funko-pop-invincible-battle-damaged-1912",
+    "name": "Funko Pop! Invincible traje azul con daño de batalla #1912",
+    "category": "funko",
+    "line": "Funko Pop! Television · Invincible",
+    "featured": false,
+    "description": "En la serie Invincible de Amazon, Mark Grayson estrena su traje azul y negro y enfrenta las peleas más duras de su vida, que lo dejan golpeado pero sin rendirse.\n\nEste Funko Pop! número 1912 lo muestra con el traje azul, el ojo morado y las marcas de la batalla. Es una figura de vinilo de unos 9 cm, en su caja con ventana para coleccionistas."
+  },
+  {
+    "slug": "funko-pop-invincible-vs-1246",
+    "name": "Funko Pop! Invincible #1246 (Invincible VS)",
+    "category": "funko",
+    "line": "Funko Pop! Games · Invincible VS",
+    "featured": false,
+    "description": "Inspirado en el videojuego de peleas Invincible VS, este Funko Pop! muestra a Mark Grayson en plena acción, volando a toda velocidad después de un combate intenso.\n\nEl Funko Pop! número 1246 lo muestra con su traje amarillo y negro con daño de batalla y un efecto de velocidad transparente. Es una figura de vinilo en su caja con ventana para coleccionistas."
+  },
+  {
+    "slug": "funko-pop-invincible-funko-fusion-1098",
+    "name": "Funko Pop! Invincible #1098 (Funko Fusion)",
+    "category": "funko",
+    "line": "Funko Pop! Games · Funko Fusion",
+    "featured": false,
+    "description": "Del videojuego Funko Fusion, donde personajes de muchas franquicias se unen en una misma aventura, llega Invincible con su traje azul y negro.\n\nEste Funko Pop! número 1098 lo muestra volando, en una caja morada especial de la línea Funko Fusion. Es una figura de vinilo de unos 9 cm, en su caja con ventana para coleccionistas."
+  },
+  {
+    "slug": "funko-pop-invincible-funko-fusion-1098-chase",
+    "name": "Funko Pop! Invincible #1098 Chase (Funko Fusion)",
+    "category": "funko",
+    "line": "Funko Pop! Games · Funko Fusion · Chase",
+    "featured": true,
+    "description": "Las figuras Chase son las variantes raras de Funko: se producen en cantidades muy limitadas y son de las más buscadas por los coleccionistas.\n\nEsta es la versión Chase del Funko Pop! Invincible número 1098 del videojuego Funko Fusion, con su traje azul marcado por el daño de batalla. Viene en su caja morada con el sticker oficial de Chase."
+  },
+  {
+    "slug": "funko-pop-master-chief-m6d-magnum-27",
+    "name": "Funko Pop! Master Chief con M6D Magnum #27 (Halo)",
+    "category": "funko",
+    "line": "Funko Pop! Games · Halo",
+    "featured": false,
+    "description": "El Jefe Maestro, John-117, es el legendario supersoldado Spartan protagonista de la saga de videojuegos Halo, siempre listo para enfrentar al Covenant con su armadura MJOLNIR verde.\n\nEste Funko Pop! número 27 lo muestra con su icónico casco de visor dorado y su pistola M6D Magnum. Es una figura de vinilo de unos 9 cm, en su caja con ventana para coleccionistas."
+  },
+  {
     "slug": "doctor-doom-avengers-doomsday-marvel-legends",
     "name": "Doctor Doom (Avengers: Doomsday) — Marvel Legends",
     "category": "marvel",
