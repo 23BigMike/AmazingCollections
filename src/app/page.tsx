@@ -17,49 +17,37 @@ export default async function Home() {
 
   return (
     <>
-      {/* Banner principal */}
-      <section className="relative overflow-hidden bg-black text-white">
-        {/* Brillo suave detrás del banner */}
-        <div className="pointer-events-none absolute -right-40 top-1/2 h-[520px] w-[720px] -translate-y-1/2 rounded-full bg-[#5865a8]/25 blur-3xl" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 md:px-8 md:py-16 lg:grid-cols-[1fr_1.55fr] lg:gap-14">
-          <div className="order-2 flex flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
-            <Image
-              src="/brand/logo-slogan-white.png"
-              alt={store.name}
-              width={420}
-              height={210}
-              priority
-              className="h-auto w-56 md:w-72 lg:w-80"
-            />
-            <div className="my-6 h-px w-16 bg-white/30" />
-            <p className="max-w-sm text-sm leading-relaxed text-neutral-300">
-              Figuras de colección originales de Marvel Legends, McFarlane Toys, S.H.Figuarts, Transformers y más.
-              Envíos a toda Colombia.
+      {/* Banner principal (a todo el ancho, como Mattelsa) */}
+      <section className="relative isolate overflow-hidden bg-black text-white">
+        <Link href="/tienda?personaje=doctor-doom" aria-label="Ver la colección de Doctor Doom" className="absolute inset-0 z-0">
+          <Image
+            src="/brand/banner-doom.webp"
+            alt="Doctor Doom entre humo verde — Avengers: Doomsday"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[50%_35%]"
+          />
+          {/* Sombra para que el texto se lea sobre la imagen */}
+          <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent md:bg-gradient-to-r md:from-black/75 md:via-black/20" />
+        </Link>
+
+        <div className="pointer-events-none relative z-10 mx-auto flex h-[78vh] max-h-[820px] min-h-[480px] max-w-7xl items-end px-4 pb-12 md:items-center md:px-8 md:pb-0">
+          <div className="pointer-events-auto max-w-md text-center md:text-left mx-auto md:mx-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#9fd88a]">Nuevo · Avengers: Doomsday</p>
+            <h1 className="mt-3 text-4xl font-black uppercase tracking-[0.12em] md:text-6xl">Doctor Doom</h1>
+            <p className="mt-4 text-sm leading-relaxed text-neutral-200">
+              El soberano de Latveria llega a tu colección en Marvel Legends y Funko Pop!.
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <Link href="/tienda" className="btn bg-white text-black hover:bg-[#e5e5e5]">
+            <div className="mt-7 flex flex-wrap justify-center gap-3 md:justify-start">
+              <Link href="/tienda?personaje=doctor-doom" className="btn bg-white text-black hover:bg-[#e5e5e5]">
                 Comprar ahora
               </Link>
-              <Link href="#colecciones" className="btn border border-white/60 text-white hover:border-white hover:bg-white hover:text-black">
-                Ver colecciones
+              <Link href="/tienda" className="btn border border-white/60 text-white hover:border-white hover:bg-white hover:text-black">
+                Ver toda la tienda
               </Link>
             </div>
           </div>
-
-          <Link
-            href="/tienda"
-            aria-label="Ver la tienda"
-            className="group relative order-1 block aspect-[16/9] w-full overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/10 lg:order-2"
-          >
-            <Image
-              src="/brand/banner-principal.webp"
-              alt="Marvel Legends, McFarlane Toys, S.H.Figuarts y Hot Wheels en Amazing Collections"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 60vw"
-              className="object-cover transition duration-700 group-hover:scale-[1.02]"
-            />
-          </Link>
         </div>
       </section>
 
@@ -127,7 +115,7 @@ export default async function Home() {
           <p className="max-w-md text-sm leading-relaxed text-neutral-300">
             Nemesis Prime, Ironhide, Bumblebee y Sideswipe, con el detalle de las películas y el videojuego.
           </p>
-          <Link href="/coleccion/transformers" className="btn w-fit bg-paper text-ink hover:bg-neutral-200">
+          <Link href="/coleccion/transformers" className="btn w-fit bg-white text-black hover:bg-[#e5e5e5]">
             Ver Transformers
           </Link>
         </div>
@@ -146,7 +134,7 @@ export default async function Home() {
               Viaja entre universos buscando las mejores figuras para tu colección. Síguenos en Instagram y entérate
               primero de los nuevos lanzamientos.
             </p>
-            <a href={store.instagram} target="_blank" rel="noopener noreferrer" className="btn w-fit bg-paper text-ink hover:bg-neutral-200">
+            <a href={store.instagram} target="_blank" rel="noopener noreferrer" className="btn w-fit bg-white text-black hover:bg-[#e5e5e5]">
               <InstagramIcon className="h-4 w-4" /> {store.instagramHandle}
             </a>
           </div>
