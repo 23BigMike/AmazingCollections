@@ -78,7 +78,7 @@ export default function AuthForm() {
               key={m}
               type="button"
               onClick={() => setMode(m)}
-              className={`py-3 text-[11px] font-semibold uppercase tracking-[0.18em] ${mode === m ? "bg-ink text-white" : ""}`}
+              className={`py-3 text-[11px] font-semibold uppercase tracking-[0.18em] ${mode === m ? "bg-ink text-paper" : ""}`}
             >
               {m === "login" ? "Ya tengo cuenta" : "Soy nuevo"}
             </button>

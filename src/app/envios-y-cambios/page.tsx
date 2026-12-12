@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Envíos y cambios" };
 // Texto base: ajústalo con tus condiciones reales (tiempos, transportadora, garantías).
 export default function EnviosPage() {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-14 text-sm leading-relaxed text-neutral-700 md:px-8">
+    <article className="mx-auto max-w-3xl px-4 py-14 text-sm leading-relaxed text-ink/75 md:px-8">
       <h1 className="mb-8 text-2xl font-bold uppercase tracking-[0.16em] text-ink">Envíos y cambios</h1>
       <h2 className="mb-2 font-bold uppercase tracking-wider text-ink">Cómo comprar</h2>
       <ol className="list-decimal space-y-1 pl-5">

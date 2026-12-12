@@ -24,7 +24,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
 
   return (
     <Link href={`/producto/${product.slug}`} className="group block">
-      <div className="relative aspect-[3/4] overflow-hidden bg-mist">
+      <div className="relative aspect-[3/4] overflow-hidden bg-tile">
         {first && (
           <Image
             src={first}
@@ -45,11 +45,11 @@ export default function ProductCard({ product, priority = false }: { product: Pr
           />
         )}
         <div className="absolute left-3 top-3 flex flex-col gap-1.5">
-          {soldOut && <span className="bg-ink px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-white">Agotado</span>}
+          {soldOut && <span className="bg-ink px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-paper">Agotado</span>}
           {onSale && <span className="bg-sale px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-white">Oferta</span>}
         </div>
         {isAvailable(product) && (
-          <span className="absolute inset-x-3 bottom-3 translate-y-2 bg-white/95 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.18em] opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">
+          <span className="absolute inset-x-3 bottom-3 translate-y-2 bg-paper/95 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.18em] opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">
             Ver producto
           </span>
         )}

@@ -49,7 +49,7 @@ export default async function ProductPage({ params }: PageProps<"/producto/[slug
               <summary className="flex cursor-pointer list-none items-center justify-between text-[12px] font-bold uppercase tracking-[0.18em]">
                 Descripción <span className="transition group-open:rotate-45">+</span>
               </summary>
-              <div className="mt-4 space-y-3 text-sm leading-relaxed text-neutral-700">
+              <div className="mt-4 space-y-3 text-sm leading-relaxed text-ink/75">
                 {product.description.split("\n").filter(Boolean).map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
@@ -59,7 +59,7 @@ export default async function ProductPage({ params }: PageProps<"/producto/[slug
               <summary className="flex cursor-pointer list-none items-center justify-between text-[12px] font-bold uppercase tracking-[0.18em]">
                 Pagos y envíos <span className="transition group-open:rotate-45">+</span>
               </summary>
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-neutral-700">
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-ink/75">
                 <li>Paga escaneando el QR de Nequi o Bancolombia y sube la captura de tu transferencia.</li>
                 <li>Verificamos tu pago y te confirmamos el pedido por WhatsApp o correo.</li>
                 <li>Hacemos envíos a toda Colombia. {store.shippingNote}</li>

@@ -22,7 +22,7 @@ export default function SortSelect() {
       <select
         value={value}
         onChange={onChange}
-        className="cursor-pointer border border-line bg-white py-2 pl-3 pr-8 text-[11px] font-semibold uppercase tracking-[0.12em] outline-none focus:border-ink"
+        className="cursor-pointer border border-line bg-paper py-2 pl-3 pr-8 text-[11px] font-semibold uppercase tracking-[0.12em] outline-none focus:border-ink"
       >
         {sortOptions.map((o) => (
           <option key={o.id} value={o.id}>{o.label}</option>

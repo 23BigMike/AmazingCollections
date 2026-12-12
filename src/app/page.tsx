@@ -37,10 +37,10 @@ export default async function Home() {
               Envíos a toda Colombia.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <Link href="/tienda" className="btn bg-white text-ink hover:bg-neutral-200">
+              <Link href="/tienda" className="btn bg-white text-black hover:bg-[#e5e5e5]">
                 Comprar ahora
               </Link>
-              <Link href="#colecciones" className="btn border border-white/60 text-white hover:border-white hover:bg-white hover:text-ink">
+              <Link href="#colecciones" className="btn border border-white/60 text-white hover:border-white hover:bg-white hover:text-black">
                 Ver colecciones
               </Link>
             </div>
@@ -73,7 +73,7 @@ export default async function Home() {
         </div>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
           {categories.map((c) => (
-            <Link key={c.slug} href={`/coleccion/${c.slug}`} className="group relative block aspect-[3/4] overflow-hidden bg-mist">
+            <Link key={c.slug} href={`/coleccion/${c.slug}`} className="group relative block aspect-[3/4] overflow-hidden bg-tile">
               <Image
                 src={categoryImages[c.slug]}
                 alt={c.name}
@@ -108,7 +108,7 @@ export default async function Home() {
 
       {/* Banner Transformers */}
       <section className="mx-auto mt-20 grid max-w-7xl overflow-hidden md:grid-cols-2">
-        <div className="relative aspect-square bg-mist md:aspect-auto">
+        <div className="relative aspect-square bg-tile md:aspect-auto">
           <Image
             src="/products/ironhide-studio-series/01.webp"
             alt="Ironhide Transformers Studio Series"
@@ -117,7 +117,7 @@ export default async function Home() {
             className="object-contain p-10 mix-blend-multiply"
           />
         </div>
-        <div className="flex flex-col justify-center gap-5 bg-ink px-8 py-14 text-white md:px-14">
+        <div className="flex flex-col justify-center gap-5 bg-black px-8 py-14 text-white dark:bg-mist md:px-14">
           <p className="eyebrow text-neutral-400">Studio Series</p>
           <h2 className="text-2xl font-bold uppercase leading-tight tracking-[0.12em] md:text-4xl">
             Más que robots.
@@ -127,7 +127,7 @@ export default async function Home() {
           <p className="max-w-md text-sm leading-relaxed text-neutral-300">
             Nemesis Prime, Ironhide, Bumblebee y Sideswipe, con el detalle de las películas y el videojuego.
           </p>
-          <Link href="/coleccion/transformers" className="btn w-fit bg-white text-ink hover:bg-neutral-200">
+          <Link href="/coleccion/transformers" className="btn w-fit bg-paper text-ink hover:bg-neutral-200">
             Ver Transformers
           </Link>
         </div>
@@ -146,7 +146,7 @@ export default async function Home() {
               Viaja entre universos buscando las mejores figuras para tu colección. Síguenos en Instagram y entérate
               primero de los nuevos lanzamientos.
             </p>
-            <a href={store.instagram} target="_blank" rel="noopener noreferrer" className="btn w-fit bg-white text-ink hover:bg-neutral-200">
+            <a href={store.instagram} target="_blank" rel="noopener noreferrer" className="btn w-fit bg-paper text-ink hover:bg-neutral-200">
               <InstagramIcon className="h-4 w-4" /> {store.instagramHandle}
             </a>
           </div>

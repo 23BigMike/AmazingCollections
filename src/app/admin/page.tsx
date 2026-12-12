@@ -39,14 +39,14 @@ export default async function AdminOrdersPage({ searchParams }: PageProps<"/admi
       </div>
 
       <div className="no-scrollbar mb-6 flex gap-2 overflow-x-auto">
-        <Link href="/admin" className={`shrink-0 border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider ${!estado ? "border-ink bg-ink text-white" : "border-line"}`}>
+        <Link href="/admin" className={`shrink-0 border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider ${!estado ? "border-ink bg-ink text-paper" : "border-line"}`}>
           Todos
         </Link>
         {orderStatuses.map((s) => (
           <Link
             key={s.id}
             href={`/admin?estado=${s.id}`}
-            className={`shrink-0 border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider ${estado === s.id ? "border-ink bg-ink text-white" : "border-line"}`}
+            className={`shrink-0 border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider ${estado === s.id ? "border-ink bg-ink text-paper" : "border-line"}`}
           >
             {s.label}
           </Link>

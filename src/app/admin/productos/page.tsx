@@ -47,7 +47,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
                 <tr key={p.id}>
                   <td className="p-3">
                     <div className="flex items-center gap-3">
-                      <div className="relative h-14 w-12 shrink-0 bg-mist">
+                      <div className="relative h-14 w-12 shrink-0 bg-tile">
                         {p.images[0] && <Image src={p.images[0]} alt="" fill sizes="48px" className="object-contain p-1 mix-blend-multiply" />}
                       </div>
                       <span className="font-medium">{p.name}</span>

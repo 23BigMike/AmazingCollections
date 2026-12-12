@@ -129,7 +129,7 @@ export default function CheckoutForm({ defaults, loggedIn }: { defaults: Default
                 key={m.id}
                 onClick={() => setMethod(m.id)}
                 className={`border px-4 py-4 text-sm font-semibold uppercase tracking-[0.14em] transition ${
-                  method === m.id ? "border-ink bg-ink text-white" : "border-line hover:border-ink"
+                  method === m.id ? "border-ink bg-ink text-paper" : "border-line hover:border-ink"
                 }`}
               >
                 {m.name}
@@ -147,7 +147,7 @@ export default function CheckoutForm({ defaults, loggedIn }: { defaults: Default
             </div>
             <div className="space-y-2 text-sm">
               <p className="font-semibold">Paga con {payment.name}</p>
-              <ol className="list-decimal space-y-1.5 pl-5 text-neutral-700">
+              <ol className="list-decimal space-y-1.5 pl-5 text-ink/75">
                 <li>Abre tu app de {payment.name} y escanea el código QR.</li>
                 <li>
                   Transfiere el valor exacto: <strong>{formatCOP(total)}</strong>.
@@ -155,7 +155,7 @@ export default function CheckoutForm({ defaults, loggedIn }: { defaults: Default
                 <li>Toma una captura del comprobante y súbela aquí abajo.</li>
               </ol>
               {payment.account && (
-                <p className="pt-2 text-neutral-700">
+                <p className="pt-2 text-ink/75">
                   Cuenta: <strong>{payment.account}</strong> {payment.holder && `· ${payment.holder}`}
                 </p>
               )}
@@ -180,9 +180,9 @@ export default function CheckoutForm({ defaults, loggedIn }: { defaults: Default
         <ul className="divide-y divide-line">
           {items.map((i) => (
             <li key={i.productId} className="flex gap-3 py-3">
-              <div className="relative h-16 w-14 shrink-0 bg-white">
+              <div className="relative h-16 w-14 shrink-0 bg-paper">
                 {i.image && <Image src={i.image} alt="" fill sizes="56px" className="object-contain p-1" />}
-                <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-white">
+                <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-paper">
                   {i.quantity}
                 </span>
               </div>
@@ -215,7 +215,7 @@ export default function CheckoutForm({ defaults, loggedIn }: { defaults: Default
           </span>
         </label>
 
-        {error && <p className="border border-sale bg-white p-3 text-xs text-sale">{error}</p>}
+        {error && <p className="border border-sale bg-paper p-3 text-xs text-sale">{error}</p>}
         <button className="btn-dark w-full" disabled={sending || !mounted}>
           {sending ? "Enviando pedido…" : "Confirmar pedido"}
         </button>

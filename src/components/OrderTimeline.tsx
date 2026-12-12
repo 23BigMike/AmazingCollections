@@ -26,7 +26,7 @@ export default function OrderTimeline({ status }: { status: string }) {
             <div className="flex items-center sm:w-full">
               <span
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                  done ? "bg-ink text-white" : "border border-line text-muted"
+                  done ? "bg-ink text-paper" : "border border-line text-muted"
                 }`}
               >
                 {done ? "✓" : i + 1}

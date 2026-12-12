@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Política de privacidad" };
 
 export default function PrivacidadPage() {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-14 text-sm leading-relaxed text-neutral-700 md:px-8">
+    <article className="mx-auto max-w-3xl px-4 py-14 text-sm leading-relaxed text-ink/75 md:px-8">
       <h1 className="mb-8 text-2xl font-bold uppercase tracking-[0.16em] text-ink">Política de tratamiento de datos personales</h1>
       <p>
         En cumplimiento de la Ley 1581 de 2012 y el Decreto 1377 de 2013, {store.name} informa cómo recolecta, usa y

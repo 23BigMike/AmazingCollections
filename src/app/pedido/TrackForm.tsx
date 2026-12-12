@@ -39,7 +39,7 @@ export default function TrackForm({ defaultNumber }: { defaultNumber: string }) 
           <ul className="divide-y divide-line border-t border-line">
             {order.items.map((i, idx) => (
               <li key={idx} className="flex items-center gap-4 py-3 text-sm">
-                <div className="relative h-16 w-14 shrink-0 bg-mist">
+                <div className="relative h-16 w-14 shrink-0 bg-tile">
                   {i.image && <Image src={i.image} alt="" fill sizes="56px" className="object-contain p-1 mix-blend-multiply" />}
                 </div>
                 <span className="flex-1">{i.name} <span className="text-muted">× {i.quantity}</span></span>

@@ -26,7 +26,7 @@ export default function MobileFilters({ active, children }: { active: number; ch
       <div className={`fixed inset-0 z-50 lg:hidden ${open ? "" : "pointer-events-none"}`}>
         <div className={`absolute inset-0 bg-black/40 transition-opacity ${open ? "opacity-100" : "opacity-0"}`} onClick={() => setOpenAt(null)} />
         <aside
-          className={`absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col bg-white transition-transform duration-300 ${
+          className={`absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col bg-paper transition-transform duration-300 ${
             open ? "translate-x-0" : "-translate-x-full"
           }`}
           aria-label="Filtros"

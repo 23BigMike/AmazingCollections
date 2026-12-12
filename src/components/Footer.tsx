@@ -5,7 +5,7 @@ import { InstagramIcon, WhatsAppIcon } from "./icons";
 
 export default function Footer() {
   return (
-    <footer className="mt-24 bg-ink text-white">
+    <footer className="mt-24 border-t border-transparent bg-black text-white dark:border-line">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 md:grid-cols-4 md:px-8">
         <div className="md:col-span-1">
           <Image src="/brand/logo-slogan-white.png" alt={store.name} width={220} height={110} className="h-auto w-48" />

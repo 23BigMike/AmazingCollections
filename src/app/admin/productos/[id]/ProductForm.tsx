@@ -104,9 +104,9 @@ export default function ProductForm({ product }: { product: Product | null }) {
         <p className="label">Fotos (la primera es la principal)</p>
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
           {images.map((src, i) => (
-            <div key={src} className="group relative aspect-[3/4] bg-mist">
+            <div key={src} className="group relative aspect-[3/4] bg-tile">
               <Image src={src} alt="" fill sizes="150px" className="object-contain p-1 mix-blend-multiply" />
-              <div className="absolute inset-x-0 bottom-0 flex justify-between bg-white/90 text-xs">
+              <div className="absolute inset-x-0 bottom-0 flex justify-between bg-paper/90 text-xs">
                 <button type="button" onClick={() => move(i, -1)} className="px-2 py-1" aria-label="Mover a la izquierda">←</button>
                 <button type="button" onClick={() => setImages(images.filter((x) => x !== src))} className="px-2 py-1 text-sale">Quitar</button>
                 <button type="button" onClick={() => move(i, 1)} className="px-2 py-1" aria-label="Mover a la derecha">→</button>

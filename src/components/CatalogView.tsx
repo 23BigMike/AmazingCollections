@@ -65,10 +65,10 @@ export default function CatalogView({ title, description, products, params, base
                   <Link
                     href={href(g.key, o.id)}
                     scroll={false}
-                    className={`flex items-center justify-between gap-3 py-1.5 text-[13px] transition hover:text-ink ${selected ? "font-semibold text-ink" : "text-neutral-600"}`}
+                    className={`flex items-center justify-between gap-3 py-1.5 text-[13px] transition hover:text-ink ${selected ? "font-semibold text-ink" : "text-ink/70"}`}
                   >
                     <span className="flex items-center gap-2.5">
-                      <span className={`flex h-4 w-4 shrink-0 items-center justify-center border ${selected ? "border-ink bg-ink text-white" : "border-neutral-400"}`}>
+                      <span className={`flex h-4 w-4 shrink-0 items-center justify-center border ${selected ? "border-ink bg-ink text-paper" : "border-neutral-400"}`}>
                         {selected && <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth={2}><path d="M2 6l3 3 5-6" /></svg>}
                       </span>
                       {o.label}
