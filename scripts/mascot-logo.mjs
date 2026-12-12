@@ -35,3 +35,17 @@ await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 }
   .png({ compressionLevel: 9 })
   .toFile("public/brand/mascota-logo.png")
   .then((o) => console.log("mascota-logo.png", o.width + "x" + o.height, Math.round(o.size / 1024) + "KB"));
+
+// Ícono de la pestaña del navegador y del celular: mascota de frente sobre el morado de la marca.
+async function icon(size, radius, file) {
+  const mascot = await sharp("public/brand/mascota-logo.png").resize({ height: Math.round(size * 0.92) }).toBuffer();
+  const meta = await sharp(mascot).metadata();
+  const bgSvg = `<svg width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${radius}" fill="#5217e5"/></svg>`;
+  await sharp(Buffer.from(bgSvg))
+    .composite([{ input: mascot, left: Math.round((size - meta.width) / 2), top: Math.round(size * 0.06) }])
+    .png()
+    .toFile(file);
+  console.log(file, size + "x" + size);
+}
+await icon(512, 112, "src/app/icon.png");
+await icon(180, 0, "src/app/apple-icon.png"); // el iPhone le pone sus propias esquinas

@@ -95,12 +95,6 @@ await sharp(path.join(root, 'Mascota', render))
   .webp({ quality: 88 })
   .toFile(path.join(brandDir, 'mascota-frente.webp'));
 
-// Ícono de la pestaña del navegador (monograma "A" en blanco sobre negro).
-await sharp(path.join(root, 'logos', find('(56)')))
-  .trim({ threshold: 20 })
-  .resize(220, 220, { fit: 'contain', background: '#000000' })
-  .extend({ top: 18, bottom: 18, left: 18, right: 18, background: '#000000' })
-  .png()
-  .toFile(path.join(here, '..', 'src', 'app', 'icon.png'));
+// El ícono de la pestaña (src/app/icon.png) lo genera scripts/mascot-logo.mjs con la mascota de frente.
 
 console.log(`Listo: ${Object.keys(manifest).length} productos, ${Object.values(manifest).flat().length} imágenes.`);
