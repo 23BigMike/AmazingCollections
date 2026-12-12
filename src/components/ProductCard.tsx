@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
-import { formatCOP, isAvailable } from "@/lib/format";
+import CardCarousel from "@/components/CardCarousel";
+import { formatCOP } from "@/lib/format";
 import type { Product } from "@/lib/types";
 
 export function Price({ product, className = "" }: { product: Product; className?: string }) {
@@ -18,41 +18,17 @@ export function Price({ product, className = "" }: { product: Product; className
 }
 
 export default function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
-  const [first, second] = product.images;
   const soldOut = product.stock === 0;
   const onSale = product.price != null && product.compare_at_price != null && product.compare_at_price > product.price;
 
   return (
     <Link href={`/producto/${product.slug}`} className="group block">
       <div className="relative aspect-[3/4] overflow-hidden bg-tile">
-        {first && (
-          <Image
-            src={first}
-            alt={product.name}
-            fill
-            priority={priority}
-            sizes="(max-width: 768px) 50vw, 25vw"
-            className={`object-contain p-4 mix-blend-multiply transition duration-500 ${second ? "group-hover:opacity-0" : "group-hover:scale-105"}`}
-          />
-        )}
-        {second && (
-          <Image
-            src={second}
-            alt=""
-            fill
-            sizes="(max-width: 768px) 50vw, 25vw"
-            className="object-contain p-4 opacity-0 mix-blend-multiply transition duration-500 group-hover:opacity-100"
-          />
-        )}
+        <CardCarousel images={product.images} alt={product.name} priority={priority} />
         <div className="absolute left-3 top-3 flex flex-col gap-1.5">
           {soldOut && <span className="bg-ink px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-paper">Agotado</span>}
           {onSale && <span className="bg-sale px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-white">Oferta</span>}
         </div>
-        {isAvailable(product) && (
-          <span className="absolute inset-x-3 bottom-3 translate-y-2 bg-paper/95 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.18em] opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">
-            Ver producto
-          </span>
-        )}
       </div>
       <div className="mt-3 space-y-1">
         <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">{product.line}</p>
