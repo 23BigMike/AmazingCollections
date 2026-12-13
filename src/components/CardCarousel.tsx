@@ -4,6 +4,10 @@ import { useRef, useState } from "react";
 
 const MAX = 8; // fotos por tarjeta; el resto se ve en la página del producto
 
+// Flechas como las de Mattelsa: chevron delgado, sin fondo, que aparece al pasar el mouse.
+const arrow =
+  "absolute top-1/2 z-[2] hidden h-8 w-8 -translate-y-1/2 items-center justify-center text-[#3a4132] opacity-0 transition-opacity duration-200 group-hover:opacity-100 md:flex";
+
 /** Carrusel de fotos de una tarjeta: flechas al pasar el mouse, deslizar con el dedo y puntos abajo. */
 export default function CardCarousel({ images, alt, priority = false }: { images: string[]; alt: string; priority?: boolean }) {
   const list = images.slice(0, MAX);
@@ -65,17 +69,17 @@ export default function CardCarousel({ images, alt, priority = false }: { images
             type="button"
             onClick={(e) => go(e, peek ? 0 : index - 1)}
             aria-label="Foto anterior"
-            className="absolute left-2 top-1/2 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-neutral-500/75 text-white opacity-0 shadow-sm backdrop-blur-sm transition hover:bg-neutral-600 group-hover:opacity-100 md:flex"
+            className={`${arrow} left-1`}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-4 w-4" aria-hidden><path d="M15 5l-7 7 7 7" /></svg>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden><path d="M10 2L4 8l6 6" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
           </button>
           <button
             type="button"
             onClick={(e) => go(e, (peek ? 1 : index) + 1)}
             aria-label="Foto siguiente"
-            className="absolute right-2 top-1/2 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-neutral-500/75 text-white opacity-0 shadow-sm backdrop-blur-sm transition hover:bg-neutral-600 group-hover:opacity-100 md:flex"
+            className={`${arrow} right-1`}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-4 w-4" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden><path d="M6 2l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
           </button>
           <div className="pointer-events-none absolute inset-x-0 bottom-2.5 flex justify-center gap-1.5">
             {list.map((src, i) => (
