@@ -38,7 +38,7 @@ export default function Header() {
         <span className="hidden sm:inline">{store.announcement}</span>
       </div>
       <header className="sticky top-0 z-40 bg-accent text-white shadow-[0_1px_0_rgba(255,255,255,0.08)]">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:h-20 md:px-8">
+        <div className="flex h-16 items-center justify-between gap-4 px-4 md:h-20 md:px-12">
           <div className="flex flex-1 items-center gap-6">
             <div className="flex items-center gap-4 lg:hidden">
               <button onClick={() => setMenuOpen(true)} aria-label="Abrir menú">

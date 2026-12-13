@@ -17,13 +17,12 @@ export default function SortSelect() {
   }
 
   return (
-    <label className="flex w-full items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] lg:w-auto">
-      <span className="hidden text-muted lg:inline">Ordenar por</span>
+    <label className="block">
+      <span className="mb-3 block text-[11px] font-bold uppercase tracking-[0.2em]">Ordenar por</span>
       <select
         value={value}
         onChange={onChange}
-        aria-label="Ordenar por"
-        className="h-11 w-full cursor-pointer border border-ink bg-paper pl-3 pr-8 text-center lg:h-auto lg:w-auto lg:border-line lg:py-2 lg:text-left text-[11px] font-semibold uppercase tracking-[0.12em] outline-none focus:border-ink"
+        className="h-11 w-full cursor-pointer border border-line bg-paper px-3 text-[12px] font-semibold uppercase tracking-[0.1em] outline-none focus:border-ink"
       >
         {sortOptions.map((o) => (
           <option key={o.id} value={o.id}>{o.label}</option>

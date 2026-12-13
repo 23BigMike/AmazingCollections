@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import MobileFilters from "@/components/catalog/MobileFilters";
+import CatalogBody from "@/components/catalog/CatalogBody";
 import SortSelect from "@/components/catalog/SortSelect";
-import { ProductGrid } from "@/components/ProductCard";
+import { categories } from "@/config/store";
 import { applyFilters, filterLabel, filterOptions, type Filters } from "@/lib/filters";
 import type { Product } from "@/lib/types";
 
@@ -52,6 +52,14 @@ export default function CatalogView({ title, description, products, params, base
 
   const panel = (
     <div className="divide-y divide-line">
+      <section className="py-5">
+        <Suspense>
+          <SortSelect />
+        </Suspense>
+        <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-muted">
+          {visible.length} {visible.length === 1 ? "producto" : "productos"}
+        </p>
+      </section>
       {groups.map((g) => {
         const opts = options[g.key];
         if (opts.length === 0) return null;
@@ -105,61 +113,61 @@ export default function CatalogView({ title, description, products, params, base
     </div>
   );
 
+  // Pestañas de la barra gris superior (como "TODO · Camisetas · …" de Mattelsa).
+  const tabs = [{ href: "/tienda", name: "Todo" }, ...categories.map((c) => ({ href: `/coleccion/${c.slug}`, name: c.name }))];
+
+  const chips =
+    active.length > 0 ? (
+      <div className="flex flex-wrap gap-2 px-4 pb-5 md:px-6">
+        {active.map((g) => (
+          <Link
+            key={g.key}
+            href={href(g.key, filters[g.key])}
+            scroll={false}
+            className="flex items-center gap-2 bg-mist px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] hover:bg-line"
+          >
+            {filterLabel(g.key, filters[g.key]!)} <span aria-label="Quitar filtro">✕</span>
+          </Link>
+        ))}
+      </div>
+    ) : null;
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-14">
-      <nav className="mb-6 text-[11px] uppercase tracking-[0.16em] text-muted">
-        <Link href="/" className="hover:text-ink">Inicio</Link> / <span className="text-ink">{title}</span>
+    <div className="pb-14">
+      {/* Barra gris fija con las categorías */}
+      <nav className="no-scrollbar sticky top-16 z-30 flex overflow-x-auto whitespace-nowrap bg-mist px-2 shadow-[inset_0_-1px_0_var(--line)] md:top-20 md:px-4" aria-label="Categorías">
+        {tabs.map((t) => {
+          const on = t.href === basePath;
+          return (
+            <Link
+              key={t.href}
+              href={t.href}
+              className={`px-3 py-3 text-[12px] uppercase md:px-4 ${on ? "border-b-2 border-ink font-bold text-ink" : "font-medium text-muted hover:text-ink"}`}
+            >
+              {t.name}
+            </Link>
+          );
+        })}
       </nav>
-      <div className="mb-6 md:mb-8">
-        <h1 className="text-xl font-bold uppercase tracking-[0.18em] md:text-3xl">{title}</h1>
-        {description && <p className="mt-3 max-w-2xl text-sm text-muted">{description}</p>}
-        {params.buscar && (
-          <p className="mt-3 text-sm">
-            Resultados para <strong>“{params.buscar}”</strong> ·{" "}
-            <Link href={href("buscar")} className="underline">limpiar búsqueda</Link>
-          </p>
-        )}
-      </div>
 
-      <div className="lg:grid lg:grid-cols-[220px_1fr] lg:gap-10">
-        <aside className="hidden lg:block">
-          <div className="sticky top-28 border-t border-ink">{panel}</div>
-        </aside>
+      {/* Ruta */}
+      <nav className="px-4 pt-5 text-[12px] uppercase md:px-6 md:pt-6" aria-label="Ruta">
+        <Link href="/" className="hover:underline">Inicio</Link>
+        <span className="px-2.5">|</span>
+        <span>{title}</span>
+      </nav>
+      <h1 className="sr-only">{title}</h1>
+      {description && <p className="px-4 pt-2 text-xs text-muted md:px-6">{description}</p>}
+      {params.buscar && (
+        <p className="px-4 pt-3 text-sm md:px-6">
+          Resultados para <strong>“{params.buscar}”</strong> ·{" "}
+          <Link href={href("buscar")} className="underline">limpiar búsqueda</Link>
+        </p>
+      )}
 
-        <div>
-          <div className="mb-6 grid grid-cols-2 gap-3 lg:flex lg:items-center lg:justify-between lg:border-y lg:border-line lg:py-3">
-            <Suspense>
-              <MobileFilters active={active.length}>{panel}</MobileFilters>
-            </Suspense>
-            <span className="hidden text-[11px] uppercase tracking-[0.16em] text-muted lg:inline">
-              {visible.length} {visible.length === 1 ? "producto" : "productos"}
-            </span>
-            <Suspense>
-              <SortSelect />
-            </Suspense>
-            <span className="col-span-2 text-center text-[11px] uppercase tracking-[0.16em] text-muted lg:hidden">
-              {visible.length} {visible.length === 1 ? "producto" : "productos"}
-            </span>
-          </div>
-
-          {active.length > 0 && (
-            <div className="mb-6 flex flex-wrap gap-2">
-              {active.map((g) => (
-                <Link
-                  key={g.key}
-                  href={href(g.key, filters[g.key])}
-                  scroll={false}
-                  className="flex items-center gap-2 bg-mist px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] hover:bg-line"
-                >
-                  {filterLabel(g.key, filters[g.key]!)} <span aria-label="Quitar filtro">✕</span>
-                </Link>
-              ))}
-            </div>
-          )}
-
-          <ProductGrid products={visible} />
-        </div>
-      </div>
+      <Suspense>
+        <CatalogBody products={visible} panel={panel} active={active.length} chips={chips} />
+      </Suspense>
     </div>
   );
 }

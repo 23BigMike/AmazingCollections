@@ -9,7 +9,7 @@ const arrow =
   "absolute top-1/2 z-[2] hidden h-8 w-8 -translate-y-1/2 items-center justify-center text-[#3a4132] opacity-0 transition-opacity duration-200 group-hover:opacity-100 md:flex";
 
 /** Carrusel de fotos de una tarjeta: flechas al pasar el mouse, deslizar con el dedo y puntos abajo. */
-export default function CardCarousel({ images, alt, priority = false }: { images: string[]; alt: string; priority?: boolean }) {
+export default function CardCarousel({ images, alt, priority = false, pad = "p-4" }: { images: string[]; alt: string; priority?: boolean; pad?: string }) {
   const list = images.slice(0, MAX);
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
@@ -50,7 +50,7 @@ export default function CardCarousel({ images, alt, priority = false }: { images
               fill
               priority={priority && i === 0}
               sizes="(max-width: 768px) 50vw, 25vw"
-              className="object-contain p-4 mix-blend-multiply"
+              className={`object-contain ${pad} mix-blend-multiply`}
             />
           </div>
         ))}
@@ -59,7 +59,7 @@ export default function CardCarousel({ images, alt, priority = false }: { images
       {list.length > 1 && (
         <div className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${peek ? "opacity-100" : "opacity-0"}`}>
           <div className="absolute inset-0 bg-tile" />
-          <Image src={list[1]} alt="" fill sizes="(max-width: 768px) 50vw, 25vw" className="object-contain p-4 mix-blend-multiply" />
+          <Image src={list[1]} alt="" fill sizes="(max-width: 768px) 50vw, 25vw" className={`object-contain ${pad} mix-blend-multiply`} />
         </div>
       )}
 
