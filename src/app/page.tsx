@@ -143,7 +143,7 @@ export default async function Home() {
       <section className="grid px-4 pt-12 md:grid-cols-3 md:gap-8 md:px-12 md:pt-16">
         {[
           ["M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", "Envíos a toda Colombia", "Te confirmamos el costo y la guía por WhatsApp."],
-          ["M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2", "Paga con Nequi o Bancolombia", "Escanea el QR, sube tu comprobante y listo."],
+          ["M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2", "Paga con Nequi, Bancolombia o Bre-B", "Escanea el QR, sube tu comprobante y listo."],
           ["M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z", "Asesoría personalizada", `Escríbenos al ${store.whatsappDisplay} y te ayudamos.`],
         ].map(([icon, title, text]) => (
           <div key={title} className="flex items-center gap-4 border-b border-line py-5 last:border-b-0 md:flex-col md:border md:px-6 md:py-8 md:text-center md:last:border-b">

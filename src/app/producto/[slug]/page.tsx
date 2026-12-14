@@ -55,7 +55,7 @@ export default async function ProductPage({ params }: PageProps<"/producto/[slug
 
             <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-6">
               <Perk icon={<TruckIcon />} title="Envíos a toda Colombia">El costo se confirma según tu ciudad.</Perk>
-              <Perk icon={<QrIcon />} title="Métodos de pago">Nequi o Bancolombia, escaneando el QR.</Perk>
+              <Perk icon={<QrIcon />} title="Métodos de pago">Nequi, Bancolombia o Bre-B, con QR o llave.</Perk>
               <Perk icon={<CheckIcon />} title="Pedido confirmado">Verificamos tu pago y te avisamos.</Perk>
               <Perk icon={<ChatIcon />} title="Asesoría">
                 Escríbenos al{" "}

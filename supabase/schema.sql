@@ -108,7 +108,7 @@ create table if not exists public.orders (
   subtotal integer not null,
   shipping integer not null default 0,
   total integer not null,
-  payment_method text not null check (payment_method in ('nequi', 'bancolombia')),
+  payment_method text not null check (payment_method in ('nequi', 'bancolombia', 'breb')),
   receipt_path text,
   admin_notes text,
   created_at timestamptz not null default now(),

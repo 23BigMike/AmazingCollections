@@ -11,7 +11,7 @@ export default function EnviosPage() {
       <h2 className="mb-2 font-bold uppercase tracking-wider text-ink">Cómo comprar</h2>
       <ol className="list-decimal space-y-1 pl-5">
         <li>Agrega tus productos al carrito y llena tus datos de envío.</li>
-        <li>Paga escaneando el QR de Nequi o Bancolombia.</li>
+        <li>Paga escaneando el QR de Nequi, Bancolombia o Bre-B (o con la llave Bre-B desde cualquier banco).</li>
         <li>Sube la captura del comprobante y confirma tu pedido.</li>
         <li>Verificamos el pago y te avisamos por WhatsApp o correo.</li>
       </ol>

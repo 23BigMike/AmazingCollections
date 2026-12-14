@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: { default: `${store.name} — ${store.slogan}`, template: `%s · ${store.name}` },
   description:
-    "Figuras coleccionables de Marvel, DC, Transformers y Funko Pop! en Colombia. Paga con Nequi o Bancolombia.",
+    "Figuras coleccionables de Marvel, DC, Transformers y Funko Pop! en Colombia. Paga con Nequi, Bancolombia o Bre-B.",
   openGraph: { siteName: store.name, locale: "es_CO", type: "website", images: ["/brand/logo-circle.png"] },
 };
 

@@ -3,10 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { paymentMethods, store, type PaymentMethodId } from "@/config/store";
+import { store, type PaymentMethodId } from "@/config/store";
 import { departments } from "@/data/departments";
 import { formatCOP } from "@/lib/format";
 import { cartTotal, useCart, useMounted } from "@/store/cart";
+import PaymentPanel from "./PaymentPanel";
 
 type Defaults = Record<"customer_name" | "document_id" | "email" | "phone" | "department" | "city" | "address", string>;
 
@@ -37,7 +38,6 @@ export default function CheckoutForm({ defaults, loggedIn }: { defaults: Default
   const [preview, setPreview] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
-  const payment = paymentMethods.find((m) => m.id === method)!;
 
   if (mounted && items.length === 0) {
     return (
@@ -122,45 +122,7 @@ export default function CheckoutForm({ defaults, loggedIn }: { defaults: Default
 
         <section>
           <h2 className="mb-5 text-sm font-bold uppercase tracking-[0.2em]">3. Pago</h2>
-          <div className="grid grid-cols-2 gap-3">
-            {paymentMethods.map((m) => (
-              <button
-                type="button"
-                key={m.id}
-                onClick={() => setMethod(m.id)}
-                className={`border px-4 py-4 text-sm font-semibold uppercase tracking-[0.14em] transition ${
-                  method === m.id ? "border-ink bg-ink text-paper" : "border-line hover:border-ink"
-                }`}
-              >
-                {m.name}
-              </button>
-            ))}
-          </div>
-
-          <div className="mt-5 flex flex-col items-center gap-5 border border-line p-6 sm:flex-row sm:items-start">
-            <div className="relative flex h-48 w-48 shrink-0 items-center justify-center bg-mist">
-              {payment.qr ? (
-                <Image src={payment.qr} alt={`QR ${payment.name}`} fill sizes="192px" className="object-contain p-2" />
-              ) : (
-                <span className="px-4 text-center text-xs text-muted">El QR de {payment.name} estará disponible muy pronto</span>
-              )}
-            </div>
-            <div className="space-y-2 text-sm">
-              <p className="font-semibold">Paga con {payment.name}</p>
-              <ol className="list-decimal space-y-1.5 pl-5 text-ink/75">
-                <li>Abre tu app de {payment.name} y escanea el código QR.</li>
-                <li>
-                  Transfiere el valor exacto: <strong>{formatCOP(total)}</strong>.
-                </li>
-                <li>Toma una captura del comprobante y súbela aquí abajo.</li>
-              </ol>
-              {payment.account && (
-                <p className="pt-2 text-ink/75">
-                  Cuenta: <strong>{payment.account}</strong> {payment.holder && `· ${payment.holder}`}
-                </p>
-              )}
-            </div>
-          </div>
+          <PaymentPanel method={method} onChange={setMethod} total={total} />
 
           <label className="mt-5 flex cursor-pointer flex-col items-center gap-3 border border-dashed border-neutral-400 p-6 text-center hover:border-ink">
             {preview ? (

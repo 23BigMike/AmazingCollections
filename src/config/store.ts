@@ -6,7 +6,7 @@ export const store = {
   whatsappDisplay: "301 271 1443",
   instagram: "https://www.instagram.com/amazingcollections_/",
   instagramHandle: "@amazingcollections_",
-  announcement: "Envíos a toda Colombia · Paga con Nequi o Bancolombia",
+  announcement: "Envíos a toda Colombia · Paga con Nequi, Bancolombia o Bre-B",
   shippingNote: "El costo del envío se confirma por WhatsApp según tu ciudad.",
 };
 
@@ -22,22 +22,35 @@ export type CategorySlug = (typeof categories)[number]["slug"];
 export const categoryName = (slug: string) =>
   categories.find((c) => c.slug === slug)?.name ?? slug;
 
-// Medios de pago. Cuando tengas los QR, guárdalos en /public/payments con estos nombres
-// y cambia `qr` de null a la ruta (por ejemplo "/payments/nequi-qr.png").
+// Medios de pago. Los QR están en /public/payments. `account` es la llave o número que el
+// cliente puede copiar para pagar sin escanear (déjalo en "" si no quieres mostrarlo).
 export const paymentMethods = [
   {
     id: "nequi",
     name: "Nequi",
-    qr: null as string | null,
-    account: "", // número de Nequi, opcional
-    holder: "",
+    app: "Nequi",
+    qr: "/payments/nequi-qr.png" as string | null,
+    account: "3226368788" as string,
+    accountLabel: "Número Nequi",
+    holder: "Miguel Narvaez",
   },
   {
     id: "bancolombia",
     name: "Bancolombia",
-    qr: null as string | null,
-    account: "", // número de cuenta, opcional
-    holder: "",
+    app: "Bancolombia",
+    qr: "/payments/bancolombia-qr.png" as string | null,
+    account: "@narvaez4041" as string,
+    accountLabel: "Llave Bre-B",
+    holder: "Miguel Narvaez",
+  },
+  {
+    id: "breb",
+    name: "Bre-B",
+    app: "banco o billetera (Nequi, Bancolombia, Daviplata, Nu…)",
+    qr: "/payments/breb-qr.png" as string | null,
+    account: "3226368788" as string,
+    accountLabel: "Llave Bre-B",
+    holder: "Miguel Narvaez",
   },
 ] as const;
 
