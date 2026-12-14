@@ -1,11 +1,11 @@
 "use client";
-import Image from "next/image";
 import { useActionState, useState } from "react";
 import { categories } from "@/config/store";
 import { formatCOP } from "@/lib/format";
 import { createClient } from "@/lib/supabase/client";
 import type { Product } from "@/lib/types";
 import { saveProduct } from "../../actions";
+import PhotoGrid from "./PhotoGrid";
 import { Card, adminBtn, adminInput } from "../../ui";
 
 const label = "mb-1.5 block text-[13px] font-medium";
@@ -47,15 +47,6 @@ export default function ProductForm({ product }: { product: Product | null }) {
     setUploading(false);
   }
 
-  const move = (i: number, d: number) =>
-    setImages((prev) => {
-      const next = [...prev];
-      const j = i + d;
-      if (j < 0 || j >= next.length) return prev;
-      [next[i], next[j]] = [next[j], next[i]];
-      return next;
-    });
-
   return (
     <form action={action}>
       <input type="hidden" name="id" value={product?.id ?? ""} />
@@ -93,25 +84,14 @@ export default function ProductForm({ product }: { product: Product | null }) {
             </div>
           </Card>
 
-          <Card title="Fotos" action={<span className="text-xs text-muted">La primera es la principal</span>}>
-            <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
-              {images.map((src, i) => (
-                <div key={src} className="group relative aspect-square overflow-hidden rounded-md border border-line bg-tile">
-                  <Image src={src} alt="" fill sizes="160px" className="object-contain p-2 mix-blend-multiply" />
-                  {i === 0 && <span className="absolute left-1.5 top-1.5 rounded bg-ink px-1.5 py-0.5 text-[10px] font-semibold text-paper">Principal</span>}
-                  <div className="absolute inset-x-0 bottom-0 flex justify-between bg-paper/95 text-xs opacity-100 transition md:opacity-0 md:group-hover:opacity-100">
-                    <button type="button" onClick={() => move(i, -1)} className="px-2.5 py-1.5 disabled:opacity-30" disabled={i === 0} aria-label="Mover antes">←</button>
-                    <button type="button" onClick={() => setImages(images.filter((x) => x !== src))} className="px-2 py-1.5 font-medium text-sale">Quitar</button>
-                    <button type="button" onClick={() => move(i, 1)} className="px-2.5 py-1.5 disabled:opacity-30" disabled={i === images.length - 1} aria-label="Mover después">→</button>
-                  </div>
-                </div>
-              ))}
+          <Card title="Fotos" action={<span className="text-xs text-muted">Arrastra para ordenar · la primera es la principal</span>}>
+            <PhotoGrid images={images} onChange={setImages}>
               <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-md border border-dashed border-neutral-400 text-center text-xs text-muted hover:border-ink hover:text-ink">
                 <span className="text-xl leading-none">+</span>
                 {uploading ? "Subiendo…" : "Agregar fotos"}
                 <input type="file" accept="image/*" multiple onChange={onFiles} className="sr-only" disabled={uploading} />
               </label>
-            </div>
+            </PhotoGrid>
             {uploadError && <p className="mt-3 text-sm text-sale">{uploadError}</p>}
           </Card>
         </div>
