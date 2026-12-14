@@ -20,7 +20,7 @@ export async function updateOrder(form: FormData) {
     .eq("id", id)
     .select("*")
     .maybeSingle();
-  revalidatePath("/admin");
+  revalidatePath("/admin", "layout");
   revalidatePath(`/admin/pedidos/${id}`);
 
   // Si cambió el estado y se pidió avisar, se le envía el correo al cliente.

@@ -10,7 +10,7 @@ const statusColor: Record<string, string> = {
 
 export default function StatusBadge({ status }: { status: string }) {
   return (
-    <span className={`whitespace-nowrap px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${statusColor[status] ?? "bg-mist"}`}>
+    <span className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${statusColor[status] ?? "bg-mist"}`}>
       {statusLabel(status)}
     </span>
   );

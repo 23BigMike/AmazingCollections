@@ -3,6 +3,7 @@ import { Montserrat } from "next/font/google";
 import CartDrawer from "@/components/CartDrawer";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import HideOnAdmin from "@/components/HideOnAdmin";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { store } from "@/config/store";
 import "./globals.css";
@@ -28,11 +29,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="flex min-h-full flex-col font-sans">
-        <Header />
+        <HideOnAdmin>
+          <Header />
+        </HideOnAdmin>
         <main className="flex-1">{children}</main>
-        <Footer />
-        <CartDrawer />
-        <WhatsAppButton />
+        <HideOnAdmin>
+          <Footer />
+          <CartDrawer />
+          <WhatsAppButton />
+        </HideOnAdmin>
       </body>
     </html>
   );

@@ -28,7 +28,8 @@ begin
     new.id,
     new.email,
     'customer',
-    new.raw_user_meta_data ->> 'full_name'
+    -- Con correo llega "full_name"; con Google llega "full_name" o "name".
+    coalesce(new.raw_user_meta_data ->> 'full_name', new.raw_user_meta_data ->> 'name')
   )
   on conflict (id) do nothing;
   return new;

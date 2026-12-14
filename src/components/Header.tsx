@@ -10,6 +10,8 @@ import { BagIcon, ChevronIcon, CloseIcon, InstagramIcon, MenuIcon, SearchIcon, U
 
 export default function Header() {
   const pathname = usePathname();
+  // "Mi cuenta" recuerda la página actual: si hay que ingresar, al terminar se vuelve aquí.
+  const accountHref = pathname.startsWith("/cuenta") ? "/cuenta" : `/cuenta?desde=${encodeURIComponent(pathname)}`;
   const router = useRouter();
   const items = useCart((s) => s.items);
   const setOpen = useCart((s) => s.setOpen);
@@ -72,7 +74,7 @@ export default function Header() {
             <button onClick={() => setSearchPath(searchOpen ? null : pathname)} aria-label="Buscar" className="hidden lg:block">
               <SearchIcon />
             </button>
-            <Link href="/cuenta" aria-label="Mi cuenta">
+            <Link href={accountHref} aria-label="Mi cuenta">
               <UserIcon />
             </Link>
             <button onClick={() => setOpen(true)} aria-label="Abrir carrito" className="relative">
@@ -137,7 +139,7 @@ export default function Header() {
             <p className="px-5 pb-2 pt-8 text-[10px] font-bold uppercase tracking-[0.24em] text-muted">Ayuda</p>
             <nav className="flex flex-col border-t border-line text-sm">
               {[
-                ["/cuenta", "Mi cuenta"],
+                [accountHref, "Mi cuenta"],
                 ["/pedido", "Consultar mi pedido"],
                 ["/envios-y-cambios", "Envíos y cambios"],
               ].map(([href, label]) => (

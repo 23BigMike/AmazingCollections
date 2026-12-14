@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { safeNext } from "@/lib/redirect";
 import { isSupabaseConfigured, supabasePublishableKey, supabaseUrl } from "@/lib/supabase/env";
 
 // Refresca la sesión de Supabase en cada navegación y protege /cuenta y /admin.
@@ -26,7 +27,9 @@ export async function proxy(request: NextRequest) {
   if (needsLogin && !data?.claims) {
     const url = request.nextUrl.clone();
     url.pathname = "/cuenta/ingresar";
-    url.search = `?next=${encodeURIComponent(path)}`;
+    // Desde el ícono de "Mi cuenta" se vuelve a la página donde estaba (o al inicio); en lo demás, a la página pedida.
+    const next = path === "/cuenta" ? safeNext(request.nextUrl.searchParams.get("desde")) : path;
+    url.search = next === "/" ? "" : `?next=${encodeURIComponent(next)}`;
     return NextResponse.redirect(url);
   }
   return response;
