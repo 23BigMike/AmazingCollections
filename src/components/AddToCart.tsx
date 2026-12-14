@@ -11,7 +11,9 @@ export default function AddToCart({ product }: { product: Product }) {
   const [qty, setQty] = useState(1);
   const available = isAvailable(product);
   const max = product.stock ?? 99;
-  const ask = whatsappLink(`¡Hola! Me interesa el producto "${product.name}". ¿Me das más información?`);
+  // El enlace hace que WhatsApp muestre la foto, el nombre y la descripción del producto.
+  const url = `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/producto/${product.slug}`;
+  const ask = whatsappLink(`¡Hola! Me interesa este producto:\n*${product.name}*\n${url}\n\n¿Me das más información?`);
 
   return (
     <div className="space-y-3">

@@ -17,7 +17,6 @@ export async function generateMetadata({ params }: PageProps<"/producto/[slug]">
   return {
     title: product.name,
     description: product.description.split("\n")[0].slice(0, 160),
-    openGraph: { images: product.images.slice(0, 1) },
   };
 }
 
