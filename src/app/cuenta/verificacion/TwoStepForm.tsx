@@ -10,8 +10,17 @@ export default function TwoStepForm({ email, next }: { email: string; next: stri
     <div>
       <h1 className="mb-4 text-center text-xl font-bold uppercase tracking-[0.2em]">Verificación en dos pasos</h1>
       <p className="mb-6 text-center text-sm text-muted">
-        {state.sent ? "Escribe el código de 6 dígitos que enviamos a " : "Para entrar al panel te enviaremos un código de 6 dígitos a "}
-        <strong className="break-all text-ink">{email}</strong>.
+        {state.sent ? (
+          <>
+            Escribe el código de 6 dígitos que enviamos a
+            {/* En su propia línea y sin partirse. */}
+            <strong className="mt-1 block whitespace-nowrap text-ink">{email}</strong>
+          </>
+        ) : (
+          <>
+            Para entrar al panel te enviaremos un código de 6 dígitos a <strong className="break-all text-ink">{email}</strong>.
+          </>
+        )}
       </p>
 
       {state.sent && (
