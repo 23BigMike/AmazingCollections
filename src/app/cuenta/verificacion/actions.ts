@@ -25,6 +25,8 @@ export async function adminCode(prev: CodeState, form: FormData): Promise<CodeSt
   const admin = createAdminClient();
 
   if (form.get("intent") === "enviar") {
+    // Se revisa antes de contar: sin la clave no sale ningún correo y el intento no debe gastar el límite.
+    if (!process.env.RESEND_API_KEY) return { ...prev, error: "Falta configurar RESEND_API_KEY para enviar el código." };
     const recent = await rateLimit("codigo-sesion", sessionId, 1, 45);
     if (recent === "sin-servicio") return { ...prev, error: "Falta ejecutar en Supabase el SQL de la verificación en dos pasos." };
     if (recent === "limite") return { sent: true, error: "Acabamos de enviarte un código. Espera un minuto para pedir otro." };
@@ -38,12 +40,7 @@ export async function adminCode(prev: CodeState, form: FormData): Promise<CodeSt
       return { ...prev, error: "No pudimos crear el código. Intenta de nuevo." };
     }
     const result = await sendAdminCodeEmail(email, code);
-    if (!result.ok) {
-      return {
-        ...prev,
-        error: result.reason === "sin-clave" ? "Falta configurar RESEND_API_KEY para enviar el código." : "No pudimos enviar el correo. Intenta de nuevo en un minuto.",
-      };
-    }
+    if (!result.ok) return { ...prev, error: "No pudimos enviar el correo. Intenta de nuevo en un minuto." };
     return { sent: true, info: "Código enviado. Si no lo ves, revisa la carpeta de spam." };
   }
 
