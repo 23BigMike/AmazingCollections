@@ -84,6 +84,29 @@ export async function sendNewOrderEmail(order: Order, receipt?: { filename: stri
 
 export type EmailResult = { ok: true } | { ok: false; reason: "sin-clave" | "error"; message?: string };
 
+/** Código de la verificación en dos pasos del superadministrador. */
+export async function sendAdminCodeEmail(to: string, code: string): Promise<EmailResult> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return { ok: false, reason: "sin-clave" };
+  const { error } = await new Resend(apiKey).emails.send({
+    from: process.env.ORDER_EMAIL_FROM ?? `${store.name} <onboarding@resend.dev>`,
+    to,
+    subject: `Tu código para entrar al panel de ${store.name}`,
+    html: `
+    <div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#111;padding:24px">
+      <h1 style="font-size:18px">Código para entrar al panel</h1>
+      <p style="font-size:34px;font-weight:bold;letter-spacing:8px;margin:20px 0">${code}</p>
+      <p style="font-size:14px;line-height:1.6">Vence en 10 minutos. No lo compartas con nadie.</p>
+      <p style="font-size:13px;line-height:1.6;color:#666">Si no fuiste tú, alguien pudo entrar a tu cuenta de la tienda: cambia tu contraseña.</p>
+    </div>`,
+  });
+  if (error) {
+    console.error("Error enviando el código del panel", error);
+    return { ok: false, reason: "error", message: error.message };
+  }
+  return { ok: true };
+}
+
 const statusCopy: Record<string, { subject: string; title: string; body: string }> = {
   pagado: {
     subject: "¡Pago verificado! Estamos preparando tu pedido",

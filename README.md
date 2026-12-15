@@ -35,6 +35,8 @@ Sin `.env.local` el sitio muestra el catálogo local (`src/data/catalog.json`), 
 5. Crea tu cuenta en la tienda (`/cuenta/ingresar`) y vuélvete superadministrador ejecutando en **SQL Editor**
    (con tu correo; esta línea no se guarda en el proyecto, así tu correo no queda público):
    `update public.profiles set role = 'superadmin' where lower(email) = lower('TU-CORREO');`
+6. Entra a `/admin`: en cada ingreso se envía un código de 6 dígitos al correo del superadministrador (por Resend, así que esa cuenta
+   de Resend debe ser del mismo correo mientras no haya dominio propio). Sin el código, ni el panel ni la base de datos muestran nada.
 
 ### 2. Resend (correos de pedidos)
 
@@ -44,6 +46,9 @@ propio, Resend solo permite enviar correos al dueño de la cuenta, que es justo 
 ### 3. Variables de entorno
 
 Copia `.env.example` como `.env.local` y llena los valores. En Vercel ponlos en **Settings → Environment Variables**.
+
+**Anti-robots del checkout (opcional, gratis):** en dash.cloudflare.com → Turnstile crea un widget con el dominio de la tienda y pon las dos
+claves (`NEXT_PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY`). Sin ellas sigue activo el límite de pedidos por hora.
 
 ### 4. Vercel
 

@@ -56,9 +56,85 @@ drop trigger if exists protect_role on public.profiles;
 create trigger protect_role before update on public.profiles
   for each row execute function public.protect_profile_role();
 
+-- ---------- Verificación en dos pasos del superadministrador y límites de uso ----------
+-- Solo el servidor (clave secreta) puede usar estas tablas y funciones.
+create table if not exists public.admin_codes (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  session_id uuid not null,
+  code_hash text not null,
+  attempts integer not null default 0,
+  created_at timestamptz not null default now(),
+  verified_at timestamptz
+);
+create index if not exists admin_codes_session_idx on public.admin_codes (session_id, id desc);
+
+create table if not exists public.rate_limits (
+  id bigint generated always as identity primary key,
+  key text not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists rate_limits_key_idx on public.rate_limits (key, created_at);
+create index if not exists rate_limits_created_idx on public.rate_limits (created_at);
+
+alter table public.admin_codes enable row level security;
+alter table public.rate_limits enable row level security;
+revoke all on public.admin_codes, public.rate_limits from anon, authenticated;
+grant all on public.admin_codes, public.rate_limits to service_role;
+
+-- Cuenta un intento. Devuelve false si ya se llegó al máximo en ese tiempo.
+create or replace function public.hit_rate_limit(p_key text, p_max integer, p_seconds integer)
+returns boolean language plpgsql security definer set search_path = public as $$
+begin
+  perform pg_advisory_xact_lock(hashtextextended(p_key, 0));
+  delete from public.rate_limits where created_at < now() - interval '1 day';
+  if (select count(*) from public.rate_limits
+      where key = p_key and created_at > now() - make_interval(secs => p_seconds)) >= p_max then
+    return false;
+  end if;
+  insert into public.rate_limits (key) values (p_key);
+  return true;
+end;
+$$;
+
+-- Revisa el último código enviado a la sesión: vence a los 10 minutos y admite 5 intentos.
+create or replace function public.check_admin_code(p_user uuid, p_session uuid, p_hash text)
+returns text language plpgsql security definer set search_path = public as $$
+declare c public.admin_codes;
+begin
+  select * into c from public.admin_codes
+    where user_id = p_user and session_id = p_session order by id desc limit 1 for update;
+  if c.id is null or c.verified_at is not null or c.attempts >= 5 or c.created_at < now() - interval '10 minutes' then
+    return 'vencido';
+  end if;
+  if c.code_hash = p_hash then
+    update public.admin_codes set verified_at = now() where id = c.id;
+    return 'ok';
+  end if;
+  update public.admin_codes set attempts = attempts + 1 where id = c.id;
+  return 'malo';
+end;
+$$;
+
+-- true si esa sesión ya escribió el código (dura 30 días).
+create or replace function public.admin_session_ok(p_user uuid, p_session uuid)
+returns boolean language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.admin_codes
+    where user_id = p_user and session_id = p_session and verified_at > now() - interval '30 days');
+$$;
+
+revoke execute on function public.hit_rate_limit(text, integer, integer) from public, anon, authenticated;
+revoke execute on function public.check_admin_code(uuid, uuid, text) from public, anon, authenticated;
+revoke execute on function public.admin_session_ok(uuid, uuid) from public, anon, authenticated;
+grant execute on function public.hit_rate_limit(text, integer, integer) to service_role;
+grant execute on function public.check_admin_code(uuid, uuid, text) to service_role;
+grant execute on function public.admin_session_ok(uuid, uuid) to service_role;
+
+-- Exige también el código que llega al correo: con solo la contraseña o Google no se ve ni se cambia nada.
 create or replace function public.is_superadmin()
 returns boolean language sql stable security definer set search_path = public as $$
-  select exists (select 1 from public.profiles where id = auth.uid() and role = 'superadmin');
+  select public.admin_session_ok(auth.uid(), (auth.jwt() ->> 'session_id')::uuid)
+    and exists (select 1 from public.profiles where id = auth.uid() and role = 'superadmin');
 $$;
 
 -- ---------- Productos ----------
@@ -178,7 +254,10 @@ create policy "comprobantes: admin ve" on storage.objects
 grant usage on schema public to anon, authenticated, service_role;
 grant select on public.products to anon, authenticated;
 grant insert, update, delete on public.products to authenticated;
-grant select, update on public.profiles to authenticated;
+-- Del perfil solo se pueden editar los datos de envío; el correo y el rol no.
+revoke update on public.profiles from anon, authenticated;
+grant select on public.profiles to authenticated;
+grant update (full_name, document_id, phone, department, city, address) on public.profiles to authenticated;
 grant select, update on public.orders to authenticated;
 grant all on public.products, public.profiles, public.orders to service_role;
 grant execute on function public.is_superadmin() to anon, authenticated, service_role;

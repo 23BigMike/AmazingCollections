@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { formatCOP, formatDate } from "@/lib/format";
+import { requireSuperadmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import type { Order, Profile } from "@/lib/types";
 import { PageHeader, Stat, adminBtn, adminBtnLight, adminInput, td, th } from "../ui";
@@ -21,6 +22,7 @@ type Customer = {
 };
 
 export default async function AdminCustomersPage({ searchParams }: PageProps<"/admin/clientes">) {
+  await requireSuperadmin();
   const sp = await searchParams;
   const buscar = typeof sp.buscar === "string" ? sp.buscar.trim() : "";
   const supabase = await createClient();

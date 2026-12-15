@@ -1,4 +1,5 @@
 "use server";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createAdminClient } from "@/lib/supabase/server";
 import type { OrderItem } from "@/lib/types";
@@ -22,6 +23,13 @@ export async function trackOrder(_: State, form: FormData): Promise<State> {
   const documentId = String(form.get("document_id") ?? "").replace(/[^\dA-Za-z]/g, "");
   if (!number || !documentId) return { error: "Escribe tu número de pedido y tu cédula." };
   if (!isSupabaseConfigured) return { error: "La consulta de pedidos no está disponible en este momento." };
+
+  // Evita que alguien pruebe cédulas o números de pedido en cadena.
+  const limits = await Promise.all([
+    rateLimit("consulta-ip", await clientIp(), 20, 600),
+    rateLimit("consulta-pedido", number, 20, 600),
+  ]);
+  if (limits.includes("limite")) return { error: "Hiciste muchas consultas seguidas. Espera unos minutos e intenta de nuevo." };
 
   const { data } = await createAdminClient()
     .from("orders")

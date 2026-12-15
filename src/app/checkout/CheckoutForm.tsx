@@ -8,6 +8,7 @@ import { departments } from "@/data/departments";
 import { formatCOP } from "@/lib/format";
 import { cartTotal, useCart, useMounted } from "@/store/cart";
 import PaymentPanel from "./PaymentPanel";
+import Turnstile, { turnstileKey } from "./Turnstile";
 
 type Defaults = Record<"customer_name" | "document_id" | "email" | "phone" | "department" | "city" | "address", string>;
 
@@ -38,6 +39,8 @@ export default function CheckoutForm({ defaults, loggedIn }: { defaults: Default
   const [preview, setPreview] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+  const [human, setHuman] = useState("");
+  const [attempt, setAttempt] = useState(0);
 
   if (mounted && items.length === 0) {
     return (
@@ -58,6 +61,7 @@ export default function CheckoutForm({ defaults, loggedIn }: { defaults: Default
     e.preventDefault();
     setError(null);
     if (!receipt) return setError("Sube la captura o el comprobante de tu transferencia.");
+    if (turnstileKey && !human) return setError("Estamos verificando que no eres un robot. Espera unos segundos y vuelve a intentar.");
     setSending(true);
     try {
       const data = new FormData(e.currentTarget);
@@ -66,6 +70,7 @@ export default function CheckoutForm({ defaults, loggedIn }: { defaults: Default
       const ext = blob.type === "image/jpeg" ? "jpg" : (receipt.name.split(".").pop() ?? "jpg");
       data.set("receipt", blob, `comprobante.${ext}`);
       data.set("payment_method", method);
+      data.set("turnstile", human);
       data.set("items", JSON.stringify(items.map((i) => ({ productId: i.productId, quantity: i.quantity }))));
 
       const res = await fetch("/api/orders", { method: "POST", body: data });
@@ -76,6 +81,9 @@ export default function CheckoutForm({ defaults, loggedIn }: { defaults: Default
     } catch (err) {
       setError(err instanceof Error ? err.message : "Ocurrió un error.");
       setSending(false);
+      // El permiso anti-robots ya se usó: se pide otro para el siguiente intento.
+      setHuman("");
+      setAttempt((n) => n + 1);
     }
   }
 
@@ -177,6 +185,7 @@ export default function CheckoutForm({ defaults, loggedIn }: { defaults: Default
           </span>
         </label>
 
+        {turnstileKey && <Turnstile key={attempt} onToken={setHuman} />}
         {error && <p className="border border-sale bg-paper p-3 text-xs text-sale">{error}</p>}
         <button className="btn-dark w-full" disabled={sending || !mounted}>
           {sending ? "Enviando pedido…" : "Confirmar pedido"}

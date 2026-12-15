@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import StatusBadge from "@/components/StatusBadge";
 import { formatCOP, formatDate } from "@/lib/format";
+import { requireSuperadmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import type { Order, Product } from "@/lib/types";
 import SalesChart, { type Day } from "./SalesChart";
@@ -23,6 +24,7 @@ const dayLabel = (key: string) =>
   new Intl.DateTimeFormat("es-CO", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${key}T00:00:00Z`));
 
 export default async function AdminDashboard() {
+  await requireSuperadmin();
   const supabase = await createClient();
   const since = new Date(now() - 62 * 86400_000).toISOString();
   const [{ data: recentRows }, { data: productRows }, { data: soldRows }, { data: openRows }] = await Promise.all([

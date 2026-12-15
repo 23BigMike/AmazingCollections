@@ -3,6 +3,7 @@ import Link from "next/link";
 import StatusBadge from "@/components/StatusBadge";
 import { orderStatuses, paymentMethods } from "@/config/store";
 import { formatCOP, formatDate } from "@/lib/format";
+import { requireSuperadmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import type { Order } from "@/lib/types";
 import { PageHeader, Tabs, adminBtn, adminBtnLight, adminInput, td, th } from "../ui";
@@ -12,6 +13,7 @@ export const metadata: Metadata = { title: "Pedidos" };
 const PAGE = 30;
 
 export default async function AdminOrdersPage({ searchParams }: PageProps<"/admin/pedidos">) {
+  await requireSuperadmin();
   const sp = await searchParams;
   const estado = typeof sp.estado === "string" ? sp.estado : "";
   const buscar = typeof sp.buscar === "string" ? sp.buscar.trim() : "";

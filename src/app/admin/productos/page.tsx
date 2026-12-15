@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { categories, categoryName } from "@/config/store";
 import { formatCOP } from "@/lib/format";
+import { requireSuperadmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import type { Product } from "@/lib/types";
 import { Notice, PageHeader, Tabs, adminBtn, adminBtnLight, adminInput, td, th } from "../ui";
@@ -23,6 +24,7 @@ const states: { id: string; label: string; test: (p: Product) => boolean }[] = [
 const normalize = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 export default async function AdminProductsPage({ searchParams }: PageProps<"/admin/productos">) {
+  await requireSuperadmin();
   const sp = await searchParams;
   const estado = typeof sp.estado === "string" ? sp.estado : "";
   const categoria = typeof sp.categoria === "string" ? sp.categoria : "";

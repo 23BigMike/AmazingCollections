@@ -2,18 +2,14 @@ import { NextResponse } from "next/server";
 import { paymentMethods } from "@/config/store";
 import { departments } from "@/data/departments";
 import { sendNewOrderEmail, sendOrderConfirmationEmail } from "@/lib/email";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { detectReceipt } from "@/lib/receipt";
+import { isHuman } from "@/lib/turnstile";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
 import type { Order, OrderItem, Product } from "@/lib/types";
 
 const MAX_RECEIPT = 4 * 1024 * 1024;
-const RECEIPT_TYPES: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-  "image/heic": "heic",
-  "application/pdf": "pdf",
-};
 
 const fail = (error: string, status = 400) => NextResponse.json({ error }, { status });
 
@@ -62,8 +58,15 @@ export async function POST(request: Request) {
   const receipt = form.get("receipt");
   if (!(receipt instanceof File) || receipt.size === 0) return fail("Sube el comprobante de pago.");
   if (receipt.size > MAX_RECEIPT) return fail("El comprobante no puede pesar más de 4 MB.");
-  const ext = RECEIPT_TYPES[receipt.type];
-  if (!ext) return fail("El comprobante debe ser una imagen (JPG, PNG) o un PDF.");
+  const buffer = Buffer.from(await receipt.arrayBuffer());
+  const format = detectReceipt(buffer);
+  if (!format) return fail("El comprobante debe ser una imagen (JPG, PNG) o un PDF.");
+  const { ext, type: receiptType } = format;
+
+  const ip = await clientIp();
+  if (!(await isHuman(text("turnstile", 2048), ip))) {
+    return fail("No pudimos confirmar que no eres un robot. Intenta de nuevo o escríbenos por WhatsApp.", 403);
+  }
 
   const admin = createAdminClient();
   const ids = [...new Set(requested.map((i) => i.productId))];
@@ -85,10 +88,18 @@ export async function POST(request: Request) {
     data: { user },
   } = await (await createClient()).auth.getUser();
 
-  const buffer = Buffer.from(await receipt.arrayBuffer());
+  // Freno a pedidos falsos. Varias personas pueden compartir una IP (datos móviles), por eso ese límite es más alto.
+  // Si la base de datos no puede contar, el pedido sigue: es peor perder una venta.
+  const limits = await Promise.all([
+    rateLimit("pedido-ip", ip, 8, 3600),
+    rateLimit("pedido-cedula", data.document_id, 4, 3600),
+    rateLimit("pedido-correo", data.email, 4, 3600),
+  ]);
+  if (limits.includes("limite")) return fail("Recibimos varios pedidos tuyos en poco tiempo. Espera una hora o escríbenos por WhatsApp.", 429);
+
   const now = new Date();
   const receiptPath = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, "0")}/${crypto.randomUUID()}.${ext}`;
-  const { error: uploadError } = await admin.storage.from("receipts").upload(receiptPath, buffer, { contentType: receipt.type });
+  const { error: uploadError } = await admin.storage.from("receipts").upload(receiptPath, buffer, { contentType: receiptType });
   if (uploadError) return fail("No pudimos subir el comprobante. Intenta de nuevo.", 500);
 
   const { data: order, error: orderError } = await admin
